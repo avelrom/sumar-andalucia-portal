@@ -5,7 +5,26 @@ const { active = '', matchFavicon = false } = Astro.props;
     <div class="nav-inner">
       <div class="nav-left">
         <a class="brand-link" href="/" aria-label="Sumar Andalucía · Inicio">
-          <img class="brand-mark" src="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg?v=26" alt="Sumar Andalucía" {...matchFavicon ? { 'data-logo-favicon': '', 'data-logo-rosa': '/assets/marca/logo-horizontal-rosa-andalucia-verde.svg?v=26', 'data-logo-verde': '/assets/marca/logo-horizontal-verde-andalucia-verde.svg?v=26' } : {}} />
+          {matchFavicon ? (
+            <img class="brand-mark" alt="Sumar Andalucía" style="visibility:hidden" data-logo-favicon data-logo-rosa="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg?v=26" data-logo-verde="/assets/marca/logo-horizontal-verde-andalucia-verde.svg?v=26" />
+          ) : (
+            <img class="brand-mark" src="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg?v=26" alt="Sumar Andalucía" />
+          )}
+          {matchFavicon && (
+            <script is:inline data-astro-rerun>
+              (function () {
+                var img = document.currentScript && document.currentScript.previousElementSibling;
+                if (!img) return;
+                var v;
+                try {
+                  v = sessionStorage.getItem("sumar-favicon-pestana");
+                  if (!v) { v = Math.random() < 0.5 ? "verde" : "rosa"; sessionStorage.setItem("sumar-favicon-pestana", v); }
+                } catch (e) { v = "rosa"; }
+                img.src = v === "verde" ? img.dataset.logoVerde : img.dataset.logoRosa;
+                img.style.visibility = "";
+              })();
+            </script>
+          )}
         </a>
 
         <nav class="nav-links" aria-label="Navegación principal">
