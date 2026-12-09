@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/home.css';
+import '../styles/base.css';
+
+// Programa: 12 medidas en rejilla de miniaturas; el texto de la medida seleccionada va a la derecha.
+const medidas = [
+  { t: 'Casas para vivir, libres de especulación y violencias', d: 'Regulación real de los alquileres, freno a los pisos turísticos y parque público de vivienda asequible.' },
+  { t: 'Gafas, audífonos y dentista en la sanidad pública', d: 'Refuerzo urgente de la atención primaria y ampliación real de la cartera pública de salud y cuidados.' },
+  { t: 'Jornada de 32 horas sin reducción de salario', d: 'Reducir la jornada sin bajar el sueldo, acabar con la precariedad y devolver tiempo de vida a las familias.' },
+  { t: 'Que aporten más quienes más tienen', d: 'Fiscalidad progresiva sobre grandes fortunas y corporaciones para blindar hospitales, colegios y dependencia.' },
+  { t: 'Agua pública, campo vivo e industria verde', d: 'Gestión pública del agua frente a la sequía, energías limpias con retorno local y empleo industrial estable.' },
+  { t: 'Federalismo solidario frente al odio', d: 'Una España plurinacional, feminista y diversa donde todos los territorios sumen en igualdad y derechos.' },
+  { t: 'Medida pendiente', d: 'Por definir.' },
+  { t: 'Medida pendiente', d: 'Por definir.' },
+];
+const cuerpo = [
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+  'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+  'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
+  'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.',
+];
+const leadsProp = ['Lorem ipsum dolor sit amet, consectetur adipiscing elit.', 'Sed do eiusmod tempor incididunt ut labore et dolore.', 'Ut enim ad minim veniam, quis nostrud exercitation.', 'Duis aute irure dolor in reprehenderit in voluptate.', 'Excepteur sint occaecat cupidatat non proident.'];
+const propuestas = leadsProp.map((lead, k) => ({ lead, body: cuerpo[k % cuerpo.length] }));
+// Opción E: 12 medidas (8 actuales + 4 pendientes), con la paleta repetida
+const medidasE = [...medidas, ...Array.from({ length: 4 }, () => ({ t: 'Medida pendiente', d: 'Por definir.' }))];
+const coloresE = ['#1E4D8C', '#E8674A', '#F4B942', '#8FBF7F', '#2A8C8C', '#C98A12', '#E0457B', '#7B7CC0', '#1B7A4E', '#F7A58A', '#FFD15C', '#F4A6C8'];
+const textosE = ['#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff'];
+---
+<Base title="Programa · Sumar Andalucía">
+  <SiteHeader active="programa" />
+  <main class="pr">
+    <!-- E · Miniaturas: cuadros pequeños con mucho aire, desarrollo grande a la derecha -->
+    <section class="pr__wrap" data-ox="e">
+      <div class="e">
+        <div class="e__grid">
+          {medidasE.map((m, i) => (
+            <button type="button" class="e__item" data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="e__sq" style={`background:${coloresE[i]};color:${textosE[i]}`}></span>
+              <span class="e__n" style={`color:${textosE[i]}`}>{String(i + 1).padStart(2, '0')}</span>
+              <span class="e__t" style={`color:${textosE[i]}`}>{medidasE[i].t}</span>
+            </button>
+          ))}
+        </div>
+        <div class="e__body">
+          {medidasE.map((m, i) => (
+            <article class="e__panel" data-panel={i} hidden={i !== 0}>
+              <div class="s-box">
+                <span class="s-num">{String(i + 1).padStart(2, '0')}</span>
+                <h2 class="s-h">{m.t}</h2>
+                <div class="s-cols">{propuestas.map((pr, k) => (<p class="s-p"><strong>{k + 1}. {pr.lead}</strong> {pr.body}</p>))}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+  </main>
+</Base>
+
+<script is:inline>
+  (function () {
+    // Selección dentro de cada propuesta (A, B, C, E, F)
+    document.querySelectorAll('[data-pick]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var scope = btn.closest('[data-ox]');
+        var i = btn.dataset.pick;
+        scope.querySelectorAll('[data-pick]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.pick === i ? 'true' : 'false'); });
+        scope.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== i; });
+      });
+    });
+    // Bandas (D): cada una se abre o se cierra
+    document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var row = btn.closest('.d__row');
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        row.querySelector('[data-panel]').hidden = !open;
+      });
+    });
+  })();
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  .pr__wrap { display: grid; grid-template-columns: auto 1fr; align-items: start; }
+
+  /* E · Miniaturas: cuadrados pequeños, tres por fila, a la izquierda; texto a la derecha */
+  .e { display: grid; grid-template-columns: auto 1fr; gap: 0; align-items: start; }
+  .e__grid { display: grid; grid-template-columns: repeat(3, 120px); gap: 24px; padding: 56px 48px 56px 56px; align-content: start; }
+  .e__item { position: relative; display: block; width: 120px; height: 120px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+  .e__sq { position: absolute; inset: 0; display: block; transition: filter .25s; }
+  .e__item[aria-pressed="true"] .e__sq::after { content: ""; position: absolute; top: 14px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+  .e__n { position: absolute; top: 12px; left: 12px; font: 11px var(--mono, monospace); letter-spacing: 0.08em; }
+  .e__t { position: absolute; left: 12px; right: 10px; bottom: 12px; font: 600 12px/1.25 var(--sans, sans-serif); letter-spacing: -0.01em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
+  .e__body { padding: 56px 72px 56px 56px; min-width: 0; }
+  .e__h { font: 600 clamp(2.4rem, 4vw, 3.8rem)/1.02 var(--sans, sans-serif); letter-spacing: -0.04em; margin: 0 0 24px; color: #111; }
+  .e__lead { font: 500 1.35rem/1.4 var(--sans, sans-serif); color: #111; margin: 0 0 32px; }
+  .e__panel p { font: 1.02rem/1.65 var(--sans, sans-serif); color: #222; margin: 0 0 1em; }
+
+
+  /* Layout a pantalla completa: la rejilla queda fija y solo se desplaza el texto */
+  .pr { height: calc(100vh - 66px); overflow: hidden; }
+  .pr__wrap { height: 100%; }
+  .pr__wrap .e { height: 100%; }
+  .pr__wrap .e__body { height: 100%; overflow-y: auto; box-sizing: border-box; }
+
+  /* S · Número y texto (propuestas en orden) */
+  .s-box { position: relative; overflow: hidden; }
+  .s-num { position: absolute; right: -10px; top: -30px; font: 800 clamp(12rem, 22vw, 20rem)/0.8 var(--sans, sans-serif); letter-spacing: -0.08em; color: #ECECEA; pointer-events: none; }
+  .s-h { position: relative; font: 700 clamp(2.2rem, 3.4vw, 3.4rem)/1.04 var(--sans, sans-serif); letter-spacing: -0.04em; margin: 40px 0 36px; color: #111; max-width: 18ch; }
+  .s-cols { position: relative; columns: 2; column-gap: 40px; }
+  .s-p { font: .92rem/1.6 var(--sans, sans-serif); color: #222; margin: 0 0 1em; text-align: justify; hyphens: auto; break-inside: avoid; }
+  .s-p strong { color: #111; }
+
+  /* Móvil: rejilla a todo el ancho y texto debajo, con scroll normal de página */
+  @media (max-width: 860px) {
+    .pr { height: auto; overflow: visible; }
+    .pr__wrap { height: auto; }
+    .pr__wrap .e { display: block; height: auto; }
+    .pr__wrap .e__grid { width: 100%; box-sizing: border-box; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 20px; }
+    .pr__wrap .e__item { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+    .pr__wrap .e__n { top: 8px; left: 8px; }
+    .pr__wrap .e__t { left: 8px; right: 6px; bottom: 8px; font-size: 11px; -webkit-line-clamp: 3; }
+    .pr__wrap .e__body { height: auto; overflow: visible; padding: 8px 20px 56px; }
+    .pr__wrap .s-num { font-size: 9rem; right: -20px; top: -10px; }
+    .pr__wrap .s-h { font-size: 2rem; margin: 20px 0 22px; }
+    .pr__wrap .s-cols { columns: 1; }
+  }
+</style>

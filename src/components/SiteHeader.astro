@@ -6,9 +6,9 @@ const { active = '', matchFavicon = false } = Astro.props;
       <div class="nav-left">
         <a class="brand-link" href="/" aria-label="Sumar Andalucía · Inicio">
           {matchFavicon ? (
-            <img class="brand-mark" alt="Sumar Andalucía" style="visibility:hidden" data-logo-favicon data-logo-rosa="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg?v=26" data-logo-verde="/assets/marca/logo-horizontal-verde-andalucia-verde.svg?v=26" />
+            <img class="brand-mark" alt="Sumar Andalucía" style="visibility:hidden" data-logo-favicon data-logo-rosa="/assets/marca/logo-cabecera-compacto-rosa.svg?v=27" data-logo-verde="/assets/marca/logo-cabecera-compacto-verde.svg?v=27" />
           ) : (
-            <img class="brand-mark" src="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg?v=26" alt="Sumar Andalucía" />
+            <img class="brand-mark" src="/assets/marca/logo-cabecera-compacto-rosa.svg?v=27" alt="Sumar Andalucía" />
           )}
           {matchFavicon && (
             <script is:inline data-astro-rerun>
@@ -19,13 +19,17 @@ const { active = '', matchFavicon = false } = Astro.props;
                 var v = window.__sumarColorIcono;
                 img.src = v === "verde" ? img.dataset.logoVerde : img.dataset.logoRosa;
                 img.style.visibility = "";
+                var vert = img.parentElement.querySelector(".brand-mark--v");
+                if (vert) vert.src = v === "verde" ? "/assets/marca/logo-vertical-verde-andalucia-verde.svg?v=27" : "/assets/marca/logo-vertical-rosa-andalucia-verde.svg?v=27";
               })();
             </script>
           )}
+          <img class="brand-mark--v" src="/assets/marca/logo-vertical-rosa-andalucia-verde.svg?v=27" alt="" aria-hidden="true" />
         </a>
 
         <nav class="nav-links" aria-label="Navegación principal">
           <a href="/#quienes-somos">Quiénes somos</a>
+<a href="/programa/" class={active === 'programa' ? 'is-active' : undefined} aria-current={active === 'programa' ? 'page' : undefined}>Programa</a>
 <a href="/noticias/" class={active === 'noticias' ? 'is-active' : undefined} aria-current={active === 'noticias' ? 'page' : undefined}>Noticias</a>
           <a href="/iniciativas/" class={active === 'iniciativas' ? 'is-active' : undefined} aria-current={active === 'iniciativas' ? 'page' : undefined}>Iniciativas</a>
           <a href="/voluntarias/" target="_blank" rel="noopener">Voluntarias &nearr;</a>
@@ -48,6 +52,7 @@ const { active = '', matchFavicon = false } = Astro.props;
 
     <nav class="nav-mobile-drawer" id="mobile-nav" aria-label="Menú móvil">
       <a href="/#quienes-somos">Quiénes somos</a>
+<a href="/programa/" class={active === 'programa' ? 'is-active' : undefined} aria-current={active === 'programa' ? 'page' : undefined}>Programa</a>
 <a href="/noticias/" class={active === 'noticias' ? 'is-active' : undefined} aria-current={active === 'noticias' ? 'page' : undefined}>Noticias</a>
           <a href="/iniciativas/" class={active === 'iniciativas' ? 'is-active' : undefined} aria-current={active === 'iniciativas' ? 'page' : undefined}>Iniciativas</a>
           <a href="/voluntarias/" target="_blank" rel="noopener">Voluntarias &nearr;</a>
