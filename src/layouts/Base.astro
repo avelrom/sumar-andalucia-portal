@@ -30,13 +30,9 @@ const {
     <meta name="twitter:image" content="https://avelrom.github.io/assets/og-general.jpg" />
     <link id="favicon" rel="icon" type="image/svg+xml" href="/assets/marca/monograma-rosa-s.svg?v=1" />
     <script is:inline data-astro-rerun>(function(){
-      var v;
-      try {
-        v = sessionStorage.getItem("sumar-favicon-pestana");
-        if (!v) { v = Math.random() < 0.5 ? "verde" : "rosa"; sessionStorage.setItem("sumar-favicon-pestana", v); }
-      } catch (e) { v = "rosa"; }
+      if (window.__sumarColorIcono === undefined) window.__sumarColorIcono = Math.random() < 0.5 ? "verde" : "rosa";
       var l = document.getElementById("favicon");
-      if (l) l.href = v === "verde" ? "/assets/marca/monograma-verde-s.svg?v=1" : "/assets/marca/monograma-rosa-s.svg?v=1";
+      if (l) l.href = window.__sumarColorIcono === "verde" ? "/assets/marca/monograma-verde-s.svg?v=1" : "/assets/marca/monograma-rosa-s.svg?v=1";
     })();</script>
     
     <ClientRouter />

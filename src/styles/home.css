@@ -888,7 +888,7 @@
     .solutions-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-columns: minmax(0, 1fr) max-content;
       gap: 56px;
       align-items: center;
     }
@@ -903,7 +903,7 @@
     .solutions-title {
       font-family: var(--sans);
       font-weight: 600;
-      font-size: clamp(2.4rem, 3.8vw, 3.55rem);
+      font-size: clamp(2.4rem, 3.8vw, 4.4rem);
       line-height: 1.12;
       letter-spacing: -0.035em;
       color: var(--ink);

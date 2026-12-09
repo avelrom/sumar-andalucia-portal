@@ -15,11 +15,8 @@ const { active = '', matchFavicon = false } = Astro.props;
               (function () {
                 var img = document.currentScript && document.currentScript.previousElementSibling;
                 if (!img) return;
-                var v;
-                try {
-                  v = sessionStorage.getItem("sumar-favicon-pestana");
-                  if (!v) { v = Math.random() < 0.5 ? "verde" : "rosa"; sessionStorage.setItem("sumar-favicon-pestana", v); }
-                } catch (e) { v = "rosa"; }
+                if (window.__sumarColorIcono === undefined) window.__sumarColorIcono = Math.random() < 0.5 ? "verde" : "rosa";
+                var v = window.__sumarColorIcono;
                 img.src = v === "verde" ? img.dataset.logoVerde : img.dataset.logoRosa;
                 img.style.visibility = "";
               })();
