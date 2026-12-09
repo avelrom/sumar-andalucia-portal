@@ -5,27 +5,103 @@ import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/home.css';
 import '../styles/base.css';
 import '../styles/iniciativas.css';
+
+// Cada iniciativa se edita aquí. Si no hay imagen ni enlace, aparece como "próximamente".
+const iniciativas = [
+  {
+    nombre: '¿Qué Sevilla quieres?',
+    lugar: 'Sevilla',
+    estado: 'Activa',
+    resumen: 'Una herramienta para que la ciudadanía proponga soluciones a los problemas de su barrio y las vote.',
+    descripcion: 'Empezamos por la vivienda: pisos vacíos en el casco histórico que podrían ser vivienda pública. Cualquier persona puede ver las propuestas que ya existen o escribir la suya.',
+    que: 'Un espacio para proponer y priorizar problemas reales de la ciudad.',
+    quien: 'Vecinas y vecinos de Sevilla, colectivos y personas que viven la ciudad.',
+    despues: 'Las propuestas más votadas se llevan a las instituciones.',
+    imagen: '/assets/iniciativas/sevilla-home.png',
+    bucle: { webm: '/assets/iniciativas/sevilla-loop.webm', mp4: '/assets/iniciativas/sevilla-loop.mp4' },
+    enlace: 'https://macbook-air-de-antonio.tail10570a.ts.net:8443/',
+    color: 'pink',
+  },
+];
 ---
 <Base title="Iniciativas · Sumar Andalucía">
   <SiteHeader active="iniciativas" />
-  <main class="ini">
-    <header class="ini__head wrap">
-      <h1 class="ini__title">Impulsamos proyectos de participación ciudadana para llevar a las instituciones los problemas de la calle.</h1>
-    </header>
 
-    <section class="ini__grid wrap" aria-label="Listado de iniciativas">
-      <article class="ini-card">
-        <a class="ini-card__visual" href="https://macbook-air-de-antonio.tail10570a.ts.net:8443/" target="_blank" rel="noopener" aria-label="Ver la iniciativa ¿Qué Sevilla quieres?">
-          <img src="/assets/iniciativas/sevilla-home.png" alt="Portada de la iniciativa ¿Qué Sevilla quieres?" width="1280" height="800" loading="lazy" />
-          <span class="ini-card__tag">Sevilla</span>
-        </a>
-        <div class="ini-card__body">
-          <h2 class="ini-card__title">¿Qué Sevilla quieres?</h2>
-          <p class="ini-card__text">Una plataforma para proponer, votar y debatir ideas sobre la ciudad que queremos.</p>
-          <a class="ini-card__link" href="https://macbook-air-de-antonio.tail10570a.ts.net:8443/" target="_blank" rel="noopener">Ver la iniciativa ↗</a>
-        </div>
-      </article>
-    </section>
-  </main>
+  <div class="v4 wrap">
+    <aside class="v4__side">
+      <div class="v4__bg" aria-hidden="true"><div class="v4__mesh"></div><div class="v4__grain"></div></div>
+      <h1 class="v4__title">Llevamos a las instituciones <span>los problemas de la calle.</span></h1>
+    </aside>
+    <div class="v4__list">
+      {iniciativas.map((i, idx) => (
+        <>
+        <article class="v4__item">
+          <div class="v4__img">
+            {i.bucle ? (
+              <a class="v4__loopLink" href={i.enlace} target="_blank" rel="noopener" aria-label={`Abrir ${i.nombre}`}>
+                <video class="v4__loop" data-loop muted loop playsinline preload="none" poster={i.imagen}>
+                  <source src={i.bucle.webm} type="video/webm" />
+                  <source src={i.bucle.mp4} type="video/mp4" />
+                </video>
+              </a>
+            ) : i.imagen ? <img src={i.imagen} alt={`Portada de ${i.nombre}`} width="1280" height="800" loading="lazy" /> : (
+              <div class={`v4__vacio v4__vacio--${i.color}`}></div>
+            )}
+          </div>
+          <div class="v4__card">
+            <div class="v4__text">
+              <h2 class="v4__name">{i.nombre}</h2>
+              <p class="v4__desc">{i.descripcion}</p>
+            </div>
+            {i.enlace ? <a class="v4__btn" href={i.enlace} target="_blank" rel="noopener">Ver la iniciativa ↗</a> : <span class="v4__btn v4__btn--off">Próximamente</span>}
+          </div>
+        </article>
+        {idx === 0 ? (
+          <section class="ref" aria-label="Cómo funciona">
+            <div class="ref__card">
+              <div class="ref__rule ref__rule--top" aria-hidden="true"></div>
+              <div class="ref__band"></div>
+              <div class="ref__rule ref__rule--bottom" aria-hidden="true"></div>
+              <svg class="ref__rays" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="53.7" x2="75.8" y2="77.8" />
+                <line x1="0" y1="63.6" x2="75.8" y2="77.8" />
+                <line x1="0" y1="72.8" x2="75.8" y2="77.8" />
+                <line x1="100" y1="59.3" x2="75.8" y2="77.8" />
+                <line x1="100" y1="67.3" x2="75.8" y2="77.8" />
+                <line x1="100" y1="74" x2="75.8" y2="77.8" />
+              </svg>
+              <svg class="ref__cursor" viewBox="0 0 22 26" aria-hidden="true">
+                <path d="M1 1 L1 19 L5.6 14.8 L8.8 22.4 L12 21 L8.9 13.8 L15 13.8 Z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="v4__card">
+              <div class="v4__text">
+                <h2 class="v4__name">Próxima iniciativa</h2>
+                <p class="v4__desc">Estamos en ello. Pronto anunciaremos la siguiente.</p>
+              </div>
+              <span class="v4__btn v4__btn--off">Próximamente</span>
+            </div>
+          </section>
+        ) : null}
+        </>
+      ))}
+    </div>
+  </div>
+
   <SiteFooter />
 </Base>
+
+<script is:inline>
+  (function () {
+    var videos = document.querySelectorAll('video[data-loop]');
+    if (!videos.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(function () {}); }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.25 });
+    videos.forEach(function (v) { io.observe(v); });
+  })();
+</script>

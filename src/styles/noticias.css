@@ -135,12 +135,12 @@ body {
 }
 
 
-.news-card:nth-child(6n+1) { --tint: #F29A2E; }
-.news-card:nth-child(6n+2) { --tint: #7FB8D9; }
-.news-card:nth-child(6n+3) { --tint: #F4A6C0; }
-.news-card:nth-child(6n+4) { --tint: #7CB98A; }
-.news-card:nth-child(6n+5) { --tint: #F2D74B; }
-.news-card:nth-child(6n+6) { --tint: #2F8F8A; }
+.news-card:nth-child(6n+1) { --tint: #F27F3E; }
+.news-card:nth-child(6n+2) { --tint: #84C4E6; }
+.news-card:nth-child(6n+3) { --tint: #F290BA; }
+.news-card:nth-child(6n+4) { --tint: #A2D47A; }
+.news-card:nth-child(6n+5) { --tint: #F3E26A; }
+.news-card:nth-child(6n+6) { --tint: #2C968C; }
 
 
 

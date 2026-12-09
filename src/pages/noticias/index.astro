@@ -11,7 +11,7 @@ const noticias = (await getCollection('noticias', (n) => !n.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fecha = (d: Date) => d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: '2-digit' });
 const territorios = ['Andalucía', 'Almería', 'Cádiz', 'Córdoba', 'Granada', 'Huelva', 'Jaén', 'Málaga', 'Sevilla'];
-const paleta = ['#E51C54', '#F29A2E', '#2F8F8A', '#7FB8D9', '#7CB98A', '#F2D74B', '#F4A6C0', '#8E7CC3'];
+const paleta = ['#EC4052', '#84C4E6', '#F3E26A', '#A2D47A', '#8E81C6', '#F290BA', '#2C968C', '#F7B899'];
 const temas = [...new Set(noticias.map((n) => n.data.tema))].sort((a, b) => a.localeCompare(b, 'es'));
 ---
 <Base title="Noticias · Sumar Andalucía">
