@@ -45,7 +45,7 @@ const textosE = ['#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff',
         </div>
         <div class="e__body">
           {medidasE.map((m, i) => (
-            <article class="e__panel" data-panel={i} hidden={i !== 0}>
+            <article class="e__panel" data-panel={i}>
               <div class="s-box">
                 <span class="s-num">{String(i + 1).padStart(2, '0')}</span>
                 <h2 class="s-h">{m.t}</h2>
@@ -62,15 +62,39 @@ const textosE = ['#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff',
 
 <script is:inline>
   (function () {
-    // Selección dentro de cada propuesta (A, B, C, E, F)
-    document.querySelectorAll('[data-pick]').forEach(function (btn) {
+    var body = document.querySelector('.pr__wrap .e__body');
+    var tiles = document.querySelectorAll('[data-pick]');
+    var panels = document.querySelectorAll('.pr__wrap [data-panel]');
+    if (!body || !tiles.length) return;
+    var mq = window.matchMedia('(max-width: 860px)');
+
+    function setActive(i) {
+      tiles.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.pick === String(i) ? 'true' : 'false'); });
+    }
+    // Al hacer scroll, la medida activa es la última cuyo título ha llegado a la parte superior
+    function onScroll() {
+      var limit = mq.matches ? 140 : body.getBoundingClientRect().top + 130;
+      var current = 0;
+      panels.forEach(function (p, k) { if (p.getBoundingClientRect().top <= limit) current = k; });
+      setActive(current);
+    }
+    body.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+
+    // Clic en una tarjeta: desplaza hasta su medida
+    tiles.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var scope = btn.closest('[data-ox]');
-        var i = btn.dataset.pick;
-        scope.querySelectorAll('[data-pick]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.pick === i ? 'true' : 'false'); });
-        scope.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== i; });
+        var p = panels[Number(btn.dataset.pick)];
+        if (mq.matches) {
+          window.scrollTo({ top: p.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
+        } else {
+          body.scrollTo({ top: p.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop, behavior: 'smooth' });
+        }
       });
     });
+    onScroll();
+
     // Bandas (D): cada una se abre o se cierra
     document.querySelectorAll('[data-toggle]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -96,6 +120,7 @@ const textosE = ['#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff',
   .e__n { position: absolute; top: 12px; left: 12px; font: 11px var(--mono, monospace); letter-spacing: 0.08em; }
   .e__t { position: absolute; left: 12px; right: 10px; bottom: 12px; font: 600 12px/1.25 var(--sans, sans-serif); letter-spacing: -0.01em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
   .e__body { padding: 56px 72px 56px 56px; min-width: 0; }
+  .pr__wrap .e__panel + .e__panel { margin-top: 72px; padding-top: 0; border-top: 1px solid #e5e5e2; padding-top: 56px; }
   .e__h { font: 600 clamp(2.4rem, 4vw, 3.8rem)/1.02 var(--sans, sans-serif); letter-spacing: -0.04em; margin: 0 0 24px; color: #111; }
   .e__lead { font: 500 1.35rem/1.4 var(--sans, sans-serif); color: #111; margin: 0 0 32px; }
   .e__panel p { font: 1.02rem/1.65 var(--sans, sans-serif); color: #222; margin: 0 0 1em; }
@@ -103,14 +128,14 @@ const textosE = ['#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff',
 
   /* Layout a pantalla completa: la rejilla queda fija y solo se desplaza el texto */
   .pr { height: calc(100vh - 66px); overflow: hidden; }
-  .pr__wrap { height: 100%; }
-  .pr__wrap .e { height: 100%; }
-  .pr__wrap .e__body { height: 100%; overflow-y: auto; box-sizing: border-box; }
+  .pr__wrap { height: 100%; grid-template-rows: minmax(0, 1fr); }
+  .pr__wrap .e { height: 100%; grid-template-rows: minmax(0, 1fr); }
+  .pr__wrap .e__body { height: 100%; min-height: 0; overflow-y: auto; box-sizing: border-box; }
 
   /* S · Número y texto (propuestas en orden) */
   .s-box { position: relative; overflow: hidden; }
   .s-num { position: absolute; right: -10px; top: -30px; font: 800 clamp(12rem, 22vw, 20rem)/0.8 var(--sans, sans-serif); letter-spacing: -0.08em; color: #ECECEA; pointer-events: none; }
-  .s-h { position: relative; font: 700 clamp(2.2rem, 3.4vw, 3.4rem)/1.04 var(--sans, sans-serif); letter-spacing: -0.04em; margin: 40px 0 36px; color: #111; max-width: 18ch; }
+  .s-h { position: relative; font: 700 clamp(2.2rem, 3.4vw, 3.4rem)/1.04 var(--sans, sans-serif); letter-spacing: -0.04em; margin: 0 0 36px; color: #111; max-width: 18ch; }
   .s-cols { position: relative; columns: 2; column-gap: 40px; }
   .s-p { font: .92rem/1.6 var(--sans, sans-serif); color: #222; margin: 0 0 1em; text-align: justify; hyphens: auto; break-inside: avoid; }
   .s-p strong { color: #111; }

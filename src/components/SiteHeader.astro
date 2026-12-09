@@ -1,10 +1,11 @@
 ---
-const { active = '', matchFavicon = false } = Astro.props;
+const { active = '', matchFavicon = true } = Astro.props;
 ---
   <header class="site-header">
     <div class="nav-inner">
       <div class="nav-left">
         <a class="brand-link" href="/" aria-label="Sumar Andalucía · Inicio">
+          <img class="brand-mark--v" src="/assets/marca/logo-vertical-rosa-andalucia-verde.svg?v=27" alt="" aria-hidden="true" />
           {matchFavicon ? (
             <img class="brand-mark" alt="Sumar Andalucía" style="visibility:hidden" data-logo-favicon data-logo-rosa="/assets/marca/logo-cabecera-compacto-rosa.svg?v=27" data-logo-verde="/assets/marca/logo-cabecera-compacto-verde.svg?v=27" />
           ) : (
@@ -24,7 +25,6 @@ const { active = '', matchFavicon = false } = Astro.props;
               })();
             </script>
           )}
-          <img class="brand-mark--v" src="/assets/marca/logo-vertical-rosa-andalucia-verde.svg?v=27" alt="" aria-hidden="true" />
         </a>
 
         <nav class="nav-links" aria-label="Navegación principal">
