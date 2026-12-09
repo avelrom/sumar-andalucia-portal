@@ -494,3 +494,26 @@ html {
   .brand-mark { display: none; }
   .brand-mark--v { display: block; }
 }
+
+/* Menú superior: una sola definición para todas las páginas (gana a las reglas sueltas de cada hoja) */
+.site-header .nav-links {
+  gap: 36px;
+  font-family: var(--sans, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2e3134;
+}
+.site-header .nav-links a {
+  font-family: var(--sans, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2e3134;
+}
+.site-header .nav-links a:hover,
+.site-header .nav-links a.is-active {
+  color: var(--ink, #111);
+}
