@@ -887,6 +887,9 @@
 
     .solutions-grid {
       width: 100%;
+      box-sizing: border-box;
+      padding-left: max(36px, calc((100vw - var(--wrap)) / 2 + 36px));
+      padding-right: max(36px, calc((100vw - var(--wrap)) / 2 + 36px));
       display: grid;
       grid-template-columns: minmax(0, 1fr) max-content;
       gap: 56px;
@@ -897,7 +900,6 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-      padding-right: max(36px, calc((100vw - var(--wrap)) / 2 + 36px));
     }
 
     .solutions-title {
@@ -1725,18 +1727,28 @@
 }
 
 
-/* Propuestas: resaltado que cubre todo el título, con texto en blanco al pasar el ratón */
+/* Propuestas: subrayado con degradado rosa que se dibuja de una línea a otra al pasar el ratón */
 .policy-row .policy-title {
-  background-size: 0% 100%;
-  background-position: 0 0;
-  padding: 2px 6px;
-  margin-left: -6px;
-  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+  display: inline;
+  line-height: 1.4;
+  background-image: linear-gradient(90deg, #E51C54 0%, #F195B8 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 3px;
+  background-position: 0 100%;
+  padding-bottom: 5px;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+  transition: background-size 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.policy-row .policy-desc {
+  display: block;
+  margin-top: 12px;
 }
 
 .policy-row:hover .policy-title {
-  background-size: 100% 100%;
-  color: #ffffff;
+  background-size: 100% 3px;
+  color: inherit;
 }
 
 
@@ -2020,4 +2032,10 @@
   .militante-action .militante-price {
     text-align: left;
   }
+}
+
+
+/* Propuestas: el texto empieza en el mismo borde izquierdo que la foto en blanco y negro de arriba */
+.policy-list .policy-row {
+  padding-left: 0 !important;
 }
