@@ -19,9 +19,12 @@ const { active = '', matchFavicon = false } = Astro.props;
                 var v = window.__sumarColorIcono;
                 img.src = v === "verde" ? img.dataset.logoVerde : img.dataset.logoRosa;
                 img.style.visibility = "";
+                var vert = img.parentElement.querySelector(".brand-mark--v");
+                if (vert) vert.src = v === "verde" ? "/assets/marca/logo-vertical-verde-andalucia-verde.svg?v=27" : "/assets/marca/logo-vertical-rosa-andalucia-verde.svg?v=27";
               })();
             </script>
           )}
+          <img class="brand-mark--v" src="/assets/marca/logo-vertical-rosa-andalucia-verde.svg?v=27" alt="" aria-hidden="true" />
         </a>
 
         <nav class="nav-links" aria-label="Navegación principal">

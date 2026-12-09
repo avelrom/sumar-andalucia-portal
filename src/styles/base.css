@@ -487,3 +487,10 @@ html {
     padding-right: 20px;
   }
 }
+
+/* Logo vertical en la cabecera móvil (sustituye al horizontal, que se solapaba con las redes) */
+.brand-mark--v { display: none; height: 46px; width: auto; }
+@media (max-width: 640px) {
+  .brand-mark { display: none; }
+  .brand-mark--v { display: block; }
+}
