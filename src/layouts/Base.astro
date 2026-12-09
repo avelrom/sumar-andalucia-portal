@@ -33,8 +33,8 @@ const {
       function aplica(){
         var verde;
         try {
-          var guardado = localStorage.getItem("sumar-favicon");
-          if (!guardado) { guardado = Math.random() < 0.5 ? "verde" : "rosa"; localStorage.setItem("sumar-favicon", guardado); }
+          var guardado = sessionStorage.getItem("sumar-favicon-pestana");
+          if (!guardado) { guardado = Math.random() < 0.5 ? "verde" : "rosa"; sessionStorage.setItem("sumar-favicon-pestana", guardado); }
           verde = guardado === "verde";
         } catch (e) { verde = false; }
         document.getElementById("favicon").href = verde ? "/assets/marca/monograma-verde-s.svg?v=1" : "/assets/marca/monograma-rosa-s.svg?v=1";
