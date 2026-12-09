@@ -14,7 +14,7 @@ import ParticipationModals from '../components/ParticipationModals.astro';
   </Fragment>
   <Fragment slot="head">
   </Fragment>
-  <SiteHeader />
+  <SiteHeader matchFavicon />
 
   <main>
     <!-- 1. HERO: Rosa a la izquierda fusionado con verde oliva a la derecha, enmarcado en .wrap -->
@@ -38,7 +38,7 @@ import ParticipationModals from '../components/ParticipationModals.astro';
               Andalucía es una tierra abierta, solidaria, sin exclusiones y diversa, con tantos acentos como andaluces y andaluzas.
             </p>
             <p>
-              Sin nacionalismos excluyentes ni odio: defendemos nuestra tierra blindando la sanidad pública, garantizando el derecho a la vivienda y construyendo una Andalucía solidaria en la que ningún vecino se queda atrás. Súmate para hacerlo realidad en su política e instituciones.
+              Sin nacionalismos excluyentes ni odio: defendemos nuestra tierra blindando la sanidad pública, garantizando el derecho a la vivienda y construyendo una Andalucía solidaria en la que ningún vecino se queda atrás. Súmate para hacerlo realidad en las instituciones.
             </p>
           </div>
         </div>
@@ -375,11 +375,13 @@ import ParticipationModals from '../components/ParticipationModals.astro';
                   Tu voto vale, inscríbete para formar parte de la organización, participar en las asambleas y decidir el rumbo político en Andalucía.
                 </p>
               </div>
-              <button class="submit-btn militante-btn" type="button" data-open-modal="modal-miembro">
-                <span>Hacerme militante</span>
-                <span aria-hidden="true">→</span>
-              </button>
-              <p class="militante-price">Desde 2 euros al mes</p>
+              <div class="militante-action">
+                <button class="submit-btn militante-btn" type="button" data-open-modal="modal-miembro">
+                  <span>Hacerme militante</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <p class="militante-price">Desde 2 euros al mes</p>
+              </div>
             </div>
           </div>
         </div>

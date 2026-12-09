@@ -1,0 +1,210 @@
+---
+const dl = '/downloads';
+const full = (u: string) => u.replace('/downloads/', '/downloads/full/').replace(/\?.*$/, '').replace(/\.png$/i, '.webp');
+const acento = 'Tú pones el acento para el cambio en Andalucía.\n\nSúmate a una red de cuidados para defender la vivienda, la sanidad pública y nuestros derechos.';
+const diversa = 'Una tierra diversa donde cabemos todos.';
+const provinces = [
+  ['almeria', 'Almería'], ['cadiz', 'Cádiz'], ['cordoba', 'Córdoba'], ['granada', 'Granada'],
+  ['huelva', 'Huelva'], ['jaen', 'Jaén'], ['malaga', 'Málaga'], ['sevilla', 'Sevilla'],
+];
+
+const posts = [
+  { img: `${dl}/ig-post-wave-rosa.png?v=2`, text: 'Levantémonos por una tierra de derechos, cuidados y sin fascismo.\n\nUna Andalucía abierta, solidaria y sin exclusiones.' },
+  { img: `${dl}/ig-post-estrella-beam.png?v=5`, text: `${diversa}\n\nDonde nadie tenga que pedir permiso para ser, amar o vivir en libertad.` },
+  { img: `${dl}/ig-post-acento-mezquita.png?v=4`, text: acento },
+  ...provinces.map(([slug]) => ({ img: `${dl}/ig-post-acento-${slug}.png?v=2`, text: acento })),
+  { img: `${dl}/ig-post-estrella-beam-sin-texto.png?v=1`, text: diversa },
+];
+
+const highlights = [
+  { name: 'Levantémonos', slides: [`${dl}/ig-story-wave-rosa.png?v=2`] },
+  { name: 'Diversidad', slides: [`${dl}/ig-story-estrella-beam.png?v=5`, `${dl}/ig-story-estrella-beam-sin-texto.png?v=2`] },
+  { name: 'Tu acento', slides: [`${dl}/ig-story-setas-acento.png?v=4`] },
+  ...provinces.map(([slug, name]) => ({ name, slides: [`${dl}/ig-story-acento-${slug}.png?v=2`] })),
+];
+
+// Miniaturas WebP (scripts/generar-miniaturas.mjs) para la rejilla; el visor usa el PNG completo
+const thumb = (u: string) => u.replace('/downloads/', '/downloads/thumbs/').replace(/\?.*$/, '').replace(/\.png$/i, '.webp');
+
+const bio = ['Andaluces, federalistas, feministas y ecologistas.', 'Derechos, cuidados y sin fascismo.', 'Tú pones el acento.'];
+const site = 'avelrom.github.io';
+const avatar = '/assets/marca/logo-vertical-rosa-andalucia-verde.svg';
+---
+
+<div class="rs">
+    <div class="sm-switch" role="tablist">
+      <button type="button" role="tab" data-net="instagram" aria-selected="true">Instagram</button>
+      <button type="button" role="tab" data-net="bluesky" aria-selected="false">Bluesky</button>
+    </div>
+    <p class="sm-note">Simulación de cómo quedarían los perfiles. No son las cuentas reales.</p>
+
+    <!-- Instagram -->
+    <section class="ig" data-panel="instagram">
+      <header class="ig-head">
+        <button type="button" class="ig-avatar" data-story="0" aria-label="Ver historia">
+          <span class="avatar"><img src={avatar} alt="" data-avatar-logo /></span>
+        </button>
+        <div class="ig-info">
+          <div class="ig-row">
+            <h3>msumar_and</h3>
+            <span class="ig-btn ig-btn--primary">Seguir</span>
+            <span class="ig-btn">Enviar mensaje</span>
+          </div>
+          <ul class="ig-stats">
+            <li><b>{posts.length}</b> publicaciones</li>
+            <li><b>—</b> seguidores</li>
+            <li><b>—</b> seguidos</li>
+          </ul>
+          <div class="ig-bio">
+            <b>Sumar Andalucía</b>
+            <span>Partido político</span>
+            {bio.map((l) => <span>{l}</span>)}
+            <a href="https://avelrom.github.io/">{site}</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="ig-highlights">
+        {highlights.map((h, i) => (
+          <button type="button" data-story={i}>
+            <span class="ig-ring"><img src={thumb(h.slides[0])} alt="" loading="lazy" decoding="async" width="78" height="78" /></span>
+            <span>{h.name}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="ig-tabs">
+        <span class="is-on" title="Publicaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
+        <span title="Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9l5 3-5 3z"/></svg></span>
+        <span title="Etiquetadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v14h-5l-3 3-3-3H4z"/><circle cx="12" cy="10" r="2.5"/><path d="M8 18c1-4 7-4 8 0"/></svg></span>
+      </div>
+
+      <div class="ig-grid">
+        {posts.map((p, i) => (
+          <button type="button" data-post={i} aria-label={`Abrir publicación ${i + 1}`}>
+            <img src={thumb(p.img)} alt="" loading="lazy" decoding="async" width="480" height="480" />
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Bluesky -->
+    <section class="bs" data-panel="bluesky" hidden>
+      <img class="bs-banner" src="/downloads/previews/banner-4d-rosa.webp" alt="" loading="lazy" decoding="async" />
+      <div class="bs-profile">
+        <div class="bs-top">
+          <span class="avatar bs-avatar"><img src={avatar} alt="" data-avatar-logo /></span>
+          <span class="bs-follow">+ Seguir</span>
+        </div>
+        <h3>Sumar Andalucía</h3>
+        <p class="bs-handle">@msumarandalucia.bsky.social</p>
+        <p class="bs-counts"><b>—</b> seguidores <b>—</b> siguiendo <b>{posts.length}</b> posts</p>
+        <p class="bs-bio">{bio.join(' ')}</p>
+        <p class="bs-bio"><a href="https://avelrom.github.io/">{site}</a></p>
+      </div>
+      <div class="bs-tabs"><span class="is-on">Posts</span><span>Respuestas</span><span>Multimedia</span><span>Vídeos</span></div>
+      {posts.map((p, i) => (
+        <article class="bs-post">
+          <span class="avatar bs-mini"><img src={avatar} alt="" data-avatar-logo /></span>
+          <div>
+            <p class="bs-author"><b>Sumar Andalucía</b> <span>@msumarandalucia.bsky.social</span></p>
+            <p class="bs-text">{p.text}</p>
+            <button type="button" class="bs-media" data-post={i} aria-label="Ampliar imagen"><img src={thumb(p.img)} alt="" loading="lazy" decoding="async" /></button>
+            <div class="bs-actions" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M5 10V7h12l-3-3m5 10v3H7l3 3"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 20s-8-4.9-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.500C20 15.100 12 20 12 20z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.8"/></svg>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <dialog class="viewer">
+      <button type="button" class="viewer__close" aria-label="Cerrar">&times;</button>
+      <button type="button" class="viewer__nav viewer__nav--prev" aria-label="Anterior">&lsaquo;</button>
+      <figure><img alt="" /><figcaption></figcaption></figure>
+      <button type="button" class="viewer__nav viewer__nav--next" aria-label="Siguiente">&rsaquo;</button>
+    </dialog>
+
+    <script type="application/json" id="sm-data" set:html={JSON.stringify({ posts: posts.map((p) => ({ ...p, img: full(p.img) })), highlights: highlights.map((h) => ({ ...h, slides: h.slides.map(full) })) })} />
+  </div>
+
+<style>
+  .rs button { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+.rs { padding: 1.25rem 0 4rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-size: 14px; line-height: 1.4; }
+  [hidden] { display: none !important; }
+  .sm-switch { display: flex; justify-content: center; gap: .5rem; }
+  .sm-switch button { padding: .45rem 1.2rem; border: 1px solid #d8d8dc; border-radius: 99px; }
+  .sm-switch button[aria-selected='true'] { background: #161518; border-color: #161518; color: #fff; }
+  .sm-note { text-align: center; color: #7a7a80; font-size: 12px; margin: .6rem 1rem 1.5rem; }
+  h3 { font-size: 20px; margin: 0; }
+  .avatar { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #fafafa; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); overflow: hidden; }
+  .avatar img { width: 66%; transform: translateY(-2%); }
+
+  .ig { max-width: 935px; margin: 0 auto; }
+  .ig-head { display: grid; grid-template-columns: 290px 1fr; padding: 1rem 0 2rem; }
+  .ig-avatar { justify-self: center; align-self: start; width: 160px; padding: 4px; border-radius: 50%; background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); }
+  .ig-avatar .avatar { border: 4px solid #fff; }
+  .ig-row { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+  .ig-row h3 { font-weight: 400; margin-right: .75rem; }
+  .ig-btn { padding: 7px 18px; border-radius: 8px; background: #efefef; font-weight: 600; }
+  .ig-btn--primary { background: #0095f6; color: #fff; }
+  .ig-stats { display: flex; gap: 2.5rem; list-style: none; padding: 0; margin: 1.25rem 0 1rem; font-size: 16px; }
+  .ig-bio { display: flex; flex-direction: column; }
+  .ig-bio b + span { color: #737373; }
+  .ig-bio a { color: #00376b; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .ig-highlights { display: flex; gap: 1.6rem; overflow-x: auto; padding: 0 1rem 1.5rem; }
+  .ig-highlights button { flex: none; display: flex; flex-direction: column; align-items: center; gap: .45rem; width: 78px; font-size: 12px; font-weight: 600; }
+  .ig-ring { width: 78px; height: 78px; padding: 3px; border: 1px solid #dbdbdb; border-radius: 50%; }
+  .ig-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .ig-tabs { display: flex; justify-content: space-around; border-bottom: 1px solid #dbdbdb; color: #8e8e8e; }
+  .ig-tabs span { padding: .8rem 2rem; }
+  .ig-tabs .is-on { color: #000; box-shadow: inset 0 -1px #000; }
+  .ig-tabs svg { width: 24px; height: 24px; display: block; }
+  .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .ig-grid button { aspect-ratio: 4 / 5; }
+  .ig-grid img { width: 100%; height: 100%; object-fit: cover; }
+
+  .bs { max-width: 600px; margin: 0 auto; border: 1px solid #dce2ea; border-bottom: 0; color: #0b0f14; font-size: 15px; }
+  .bs-banner { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }
+  .bs-profile { padding: 0 16px 8px; }
+  .bs-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .bs-avatar { width: 94px; margin-top: -44px; border: 3px solid #fff; position: relative; }
+  .bs-follow { margin-top: 12px; padding: 8px 18px; border-radius: 99px; background: #006aff; color: #fff; font-weight: 600; font-size: 14px; }
+  .bs h3 { font-size: 30px; font-weight: 700; margin-top: 8px; }
+  .bs-handle, .bs-author span { color: #67778e; }
+  .bs-handle, .bs-counts { margin: 2px 0 8px; }
+  .bs-counts { color: #67778e; }
+  .bs-counts b { color: #0b0f14; margin-left: 8px; }
+  .bs-counts b:first-child { margin-left: 0; }
+  .bs-bio, .bs-text { white-space: pre-line; }
+  .bs a { color: #006aff; text-decoration: none; overflow-wrap: anywhere; }
+  .bs-tabs { display: flex; border-bottom: 1px solid #dce2ea; color: #67778e; font-weight: 600; }
+  .bs-tabs span { flex: 1; text-align: center; padding: 12px 0; }
+  .bs-tabs .is-on { color: #0b0f14; box-shadow: inset 0 -3px #006aff; }
+  .bs-post { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 10px; padding: 12px 16px; border-bottom: 1px solid #dce2ea; }
+  .bs-mini { width: 42px; }
+  .bs-author, .bs-text { margin: 0 0 8px; }
+  .bs-author { font-size: 14px; }
+  .bs-media img { max-height: 520px; border: 1px solid #dce2ea; border-radius: 10px; }
+  .bs-actions { display: flex; justify-content: space-between; max-width: 420px; margin-top: 8px; }
+  .bs-actions svg { width: 18px; height: 18px; fill: none; stroke: #67778e; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .viewer { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; overflow: visible; }
+  .viewer[open] { display: flex; align-items: center; gap: .75rem; }
+  .viewer::backdrop { background: rgba(0,0,0,.85); }
+  .viewer figure { margin: 0; display: flex; flex-direction: column; align-items: center; background: #fff; }
+  .viewer img { max-height: 72vh; max-width: min(80vw, 520px); }
+  .viewer figcaption { width: 0; min-width: 100%; padding: .75rem 1rem; white-space: pre-line; font-size: 13px; }
+  .viewer__nav { color: #fff; font-size: 40px; padding: 0 .25rem; }
+  .viewer__close { position: fixed; top: 54px; right: 16px; color: #fff; font-size: 32px; }
+
+  @media (max-width: 760px) {
+    .ig-head { grid-template-columns: 100px 1fr; gap: 12px; padding: 0 12px 1.25rem; }
+    .ig-avatar { width: 86px; }
+    .ig-stats { gap: 1rem; font-size: 13px; }
+    .bs { border: 0; }
+  }
+</style>

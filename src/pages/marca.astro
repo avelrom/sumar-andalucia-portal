@@ -4,11 +4,18 @@ import SiteHeader from '../components/SiteHeader.astro';
 import Base from '../layouts/Base.astro';
 import '../styles/marca.css';
 import '../styles/base.css';
+import RedesSimulador from '../components/RedesSimulador.astro';
 ---
 <Base title={'Identidad de marca · Sumar Andalucía'}>
   <SiteHeader />
 
   <main class="bm">
+    <nav class="bm-tabs" aria-label="Secciones de la página de marca">
+      <button type="button" class="bm-tabs__btn" data-vista-btn="identidad" aria-pressed="true">Identidad</button>
+      <button type="button" class="bm-tabs__btn" data-vista-btn="redes" aria-pressed="false">Redes sociales</button>
+    </nav>
+
+    <div class="bm-vista" data-vista="identidad">
     <h1>Identidad corporativa</h1>
     <p class="bm-lead">
       Versiones horizontales y verticales con los rosas y verdes de la web y textura de grano risográfico.
@@ -19,53 +26,53 @@ import '../styles/base.css';
       <div class="bm-grid bm-grid--4">
         <figure class="bm-item">
           <div class="bm-stage " style="background:#ffffff">
-            <img src="/assets/marca/logo-horizontal-rosa-original.svg?v=21" alt="Logotipo horizontal, Estrella rosa Sumar · E51C54" />
+            <img src="/assets/marca/logo-horizontal-verde-andalucia-verde.svg?v=25" alt="Horizontal · Estrella verde" />
           </div>
           <figcaption>
-            <span>Estrella rosa Sumar · E51C54</span>
+            <span>Horizontal · Estrella verde</span>
             <span class="bm-dl">
-              <a href="/assets/marca/logo-horizontal-rosa-original.svg" download="sumar-andalucia-horizontal-rosa-original.svg">SVG &darr;</a>
-              <a href="#" data-export="png" data-src="/assets/marca/logo-horizontal-rosa-original.svg" data-name="sumar-andalucia-horizontal-rosa-original.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/logo-horizontal-rosa-original.svg" data-name="sumar-andalucia-horizontal-rosa-original.jpg">JPG &darr;</a>
+              <a href="/assets/marca/logo-horizontal-verde-andalucia-verde.svg" download="sumar-andalucia-horizontal-verde.svg">SVG &darr;</a>
+              <a href="#" data-export="png" data-src="/assets/marca/logo-horizontal-verde-andalucia-verde.svg" data-name="sumar-andalucia-horizontal-verde.png">PNG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/logo-horizontal-verde-andalucia-verde.svg" data-bg="#FAFAFA" data-name="sumar-andalucia-horizontal-verde.jpg">JPG &darr;</a>
             </span>
           </figcaption>
         </figure>
         <figure class="bm-item">
           <div class="bm-stage " style="background:#ffffff">
-            <img src="/assets/marca/logo-horizontal-estrella-verde.svg?v=21" alt="Logotipo horizontal, Estrella verde" />
+            <img src="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg?v=25" alt="Horizontal · Estrella rosa" />
           </div>
           <figcaption>
-            <span>Estrella verde</span>
-            <span class="bm-dl">
-              <a href="/assets/marca/logo-horizontal-estrella-verde.svg" download="sumar-andalucia-horizontal-estrella-verde.svg">SVG &darr;</a>
-              <a href="#" data-export="png" data-src="/assets/marca/logo-horizontal-estrella-verde.svg" data-name="sumar-andalucia-horizontal-estrella-verde.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/logo-horizontal-estrella-verde.svg" data-name="sumar-andalucia-horizontal-estrella-verde.jpg">JPG &darr;</a>
-            </span>
-          </figcaption>
-        </figure>
-        <figure class="bm-item">
-          <div class="bm-stage " style="background:#ffffff">
-            <img src="/assets/marca/logo-horizontal-verde-degradado.svg?v=21" alt="Logotipo horizontal, Estrella verde · degradado" />
-          </div>
-          <figcaption>
-            <span>Estrella verde · degradado</span>
-            <span class="bm-dl">
-              <a href="/assets/marca/logo-horizontal-verde-degradado.svg" download="sumar-andalucia-horizontal-verde-degradado.svg">SVG &darr;</a>
-              <a href="#" data-export="png" data-src="/assets/marca/logo-horizontal-verde-degradado.svg" data-name="sumar-andalucia-horizontal-verde-degradado.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/logo-horizontal-verde-degradado.svg" data-name="sumar-andalucia-horizontal-verde-degradado.jpg">JPG &darr;</a>
-            </span>
-          </figcaption>
-        </figure>
-        <figure class="bm-item">
-          <div class="bm-stage " style="background:#ffffff">
-            <img src="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg?v=21" alt="Logotipo horizontal, Estrella rosa Sumar · Andalucía verde" />
-          </div>
-          <figcaption>
-            <span>Estrella rosa Sumar · Andalucía verde</span>
+            <span>Horizontal · Estrella rosa</span>
             <span class="bm-dl">
               <a href="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg" download="sumar-andalucia-horizontal-rosa-andalucia-verde.svg">SVG &darr;</a>
               <a href="#" data-export="png" data-src="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg" data-name="sumar-andalucia-horizontal-rosa-andalucia-verde.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg" data-name="sumar-andalucia-horizontal-rosa-andalucia-verde.jpg">JPG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/logo-horizontal-rosa-andalucia-verde.svg" data-bg="#FAFAFA" data-name="sumar-andalucia-horizontal-rosa-andalucia-verde.jpg">JPG &darr;</a>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="bm-item">
+          <div class="bm-stage " style="background:#111111">
+            <img src="/assets/marca/logo-horizontal-blanco.svg?v=25" alt="Horizontal · Blanco" />
+          </div>
+          <figcaption>
+            <span>Horizontal · Blanco</span>
+            <span class="bm-dl">
+              <a href="/assets/marca/logo-horizontal-blanco.svg" download="sumar-andalucia-horizontal-blanco-fondo-oscuro.svg">SVG &darr;</a>
+              <a href="#" data-export="png" data-src="/assets/marca/logo-horizontal-blanco.svg" data-name="sumar-andalucia-horizontal-blanco-fondo-oscuro.png">PNG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/logo-horizontal-blanco.svg" data-bg="#111111" data-name="sumar-andalucia-horizontal-blanco-fondo-oscuro.jpg">JPG &darr;</a>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="bm-item">
+          <div class="bm-stage " style="background:#ffffff">
+            <img src="/assets/marca/logo-horizontal-negro.svg?v=25" alt="Horizontal · Negro" />
+          </div>
+          <figcaption>
+            <span>Horizontal · Negro</span>
+            <span class="bm-dl">
+              <a href="/assets/marca/logo-horizontal-negro.svg" download="sumar-andalucia-horizontal-negro-monocromo.svg">SVG &darr;</a>
+              <a href="#" data-export="png" data-src="/assets/marca/logo-horizontal-negro.svg" data-name="sumar-andalucia-horizontal-negro-monocromo.png">PNG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/logo-horizontal-negro.svg" data-bg="#FFFFFF" data-name="sumar-andalucia-horizontal-negro-monocromo.jpg">JPG &darr;</a>
             </span>
           </figcaption>
         </figure>
@@ -77,72 +84,117 @@ import '../styles/base.css';
       <div class="bm-grid bm-grid--4">
         <figure class="bm-item">
           <div class="bm-stage " style="background:#ffffff">
-            <img src="/assets/marca/logo-vertical-rosa-original.svg?v=21" alt="Logotipo vertical, Estrella rosa Sumar · E51C54" />
+            <img src="/assets/marca/logo-vertical-verde-andalucia-verde.svg?v=25" alt="Vertical · Estrella verde" />
           </div>
           <figcaption>
-            <span>Estrella rosa Sumar · E51C54</span>
+            <span>Vertical · Estrella verde</span>
             <span class="bm-dl">
-              <a href="/assets/marca/logo-vertical-rosa-original.svg" download="sumar-andalucia-vertical-rosa-original.svg">SVG &darr;</a>
-              <a href="#" data-export="png" data-src="/assets/marca/logo-vertical-rosa-original.svg" data-name="sumar-andalucia-vertical-rosa-original.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/logo-vertical-rosa-original.svg" data-name="sumar-andalucia-vertical-rosa-original.jpg">JPG &darr;</a>
+              <a href="/assets/marca/logo-vertical-verde-andalucia-verde.svg" download="sumar-andalucia-vertical-verde.svg">SVG &darr;</a>
+              <a href="#" data-export="png" data-src="/assets/marca/logo-vertical-verde-andalucia-verde.svg" data-name="sumar-andalucia-vertical-verde.png">PNG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/logo-vertical-verde-andalucia-verde.svg" data-bg="#FAFAFA" data-name="sumar-andalucia-vertical-verde.jpg">JPG &darr;</a>
             </span>
           </figcaption>
         </figure>
         <figure class="bm-item">
           <div class="bm-stage " style="background:#ffffff">
-            <img src="/assets/marca/logo-vertical-verde.svg?v=21" alt="Logotipo vertical, Estrella verde" />
+            <img src="/assets/marca/logo-vertical-rosa-andalucia-verde.svg?v=25" alt="Vertical · Estrella rosa" />
           </div>
           <figcaption>
-            <span>Estrella verde</span>
-            <span class="bm-dl">
-              <a href="/assets/marca/logo-vertical-verde.svg" download="sumar-andalucia-vertical-estrella-verde.svg">SVG &darr;</a>
-              <a href="#" data-export="png" data-src="/assets/marca/logo-vertical-verde.svg" data-name="sumar-andalucia-vertical-estrella-verde.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/logo-vertical-verde.svg" data-name="sumar-andalucia-vertical-estrella-verde.jpg">JPG &darr;</a>
-            </span>
-          </figcaption>
-        </figure>
-        <figure class="bm-item">
-          <div class="bm-stage " style="background:#ffffff">
-            <img src="/assets/marca/logo-vertical-verde-degradado.svg?v=21" alt="Logotipo vertical, Estrella verde · degradado" />
-          </div>
-          <figcaption>
-            <span>Estrella verde · degradado</span>
-            <span class="bm-dl">
-              <a href="/assets/marca/logo-vertical-verde-degradado.svg" download="sumar-andalucia-vertical-verde-degradado.svg">SVG &darr;</a>
-              <a href="#" data-export="png" data-src="/assets/marca/logo-vertical-verde-degradado.svg" data-name="sumar-andalucia-vertical-verde-degradado.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/logo-vertical-verde-degradado.svg" data-name="sumar-andalucia-vertical-verde-degradado.jpg">JPG &darr;</a>
-            </span>
-          </figcaption>
-        </figure>
-        <figure class="bm-item">
-          <div class="bm-stage " style="background:#ffffff">
-            <img src="/assets/marca/logo-vertical-rosa-andalucia-verde.svg?v=21" alt="Logotipo vertical, Estrella rosa Sumar · Andalucía verde" />
-          </div>
-          <figcaption>
-            <span>Estrella rosa Sumar · Andalucía verde</span>
+            <span>Vertical · Estrella rosa</span>
             <span class="bm-dl">
               <a href="/assets/marca/logo-vertical-rosa-andalucia-verde.svg" download="sumar-andalucia-vertical-rosa-andalucia-verde.svg">SVG &darr;</a>
               <a href="#" data-export="png" data-src="/assets/marca/logo-vertical-rosa-andalucia-verde.svg" data-name="sumar-andalucia-vertical-rosa-andalucia-verde.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/logo-vertical-rosa-andalucia-verde.svg" data-name="sumar-andalucia-vertical-rosa-andalucia-verde.jpg">JPG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/logo-vertical-rosa-andalucia-verde.svg" data-bg="#FAFAFA" data-name="sumar-andalucia-vertical-rosa-andalucia-verde.jpg">JPG &darr;</a>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="bm-item">
+          <div class="bm-stage " style="background:#111111">
+            <img src="/assets/marca/logo-vertical-blanco.svg?v=25" alt="Vertical · Blanco" />
+          </div>
+          <figcaption>
+            <span>Vertical · Blanco</span>
+            <span class="bm-dl">
+              <a href="/assets/marca/logo-vertical-blanco.svg" download="sumar-andalucia-vertical-blanco-fondo-oscuro.svg">SVG &darr;</a>
+              <a href="#" data-export="png" data-src="/assets/marca/logo-vertical-blanco.svg" data-name="sumar-andalucia-vertical-blanco-fondo-oscuro.png">PNG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/logo-vertical-blanco.svg" data-bg="#111111" data-name="sumar-andalucia-vertical-blanco-fondo-oscuro.jpg">JPG &darr;</a>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="bm-item">
+          <div class="bm-stage " style="background:#ffffff">
+            <img src="/assets/marca/logo-vertical-negro.svg?v=25" alt="Vertical · Negro" />
+          </div>
+          <figcaption>
+            <span>Vertical · Negro</span>
+            <span class="bm-dl">
+              <a href="/assets/marca/logo-vertical-negro.svg" download="sumar-andalucia-vertical-negro-monocromo.svg">SVG &darr;</a>
+              <a href="#" data-export="png" data-src="/assets/marca/logo-vertical-negro.svg" data-name="sumar-andalucia-vertical-negro-monocromo.png">PNG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/logo-vertical-negro.svg" data-bg="#FFFFFF" data-name="sumar-andalucia-vertical-negro-monocromo.jpg">JPG &darr;</a>
             </span>
           </figcaption>
         </figure>
       </div>
     </section>
 
+
+    <section class="bm-gen bm-gen--compact" data-bm-gen>
+      <h2>Crea tu Sumar</h2>
+      <div class="bm-gen__tres">
+        <div class="bm-gen__controles">
+          <div class="bm-gen__campo bm-gen__campo--texto">
+            <label class="bm-gen__label" for="bm-gen-texto">Texto (sustituye a "ANDALUCÍA")</label>
+            <input id="bm-gen-texto" class="bm-gen__input" data-bm-gen-texto type="text" maxlength="24" value="ANDALUCÍA" />
+          </div>
+          <div class="bm-gen__campo bm-gen__campo--estrella">
+            <div class="bm-gen__botones" role="group" aria-label="Color de la estrella">
+              <button type="button" class="bm-gen__estrella" style="--c:#1E7E52" data-bm-gen-estrella="#1E7E52" aria-pressed="false">Verde</button>
+              <button type="button" class="bm-gen__estrella" style="--c:#E51C54" data-bm-gen-estrella="#E51C54" aria-pressed="true">Rosa</button>
+            </div>
+          </div>
+          <div class="bm-gen__campo bm-gen__campo--zip">
+            <a class="bm-gen__zip" href="/assets/marca/sumar-andalucia-logotipos.zip" download="sumar-andalucia-logotipos.zip">Descargar ZIP &darr;</a>
+          </div>
+        </div>
+        <div class="bm-gen__item" data-bm-gen-item="horizontal">
+          <span class="bm-gen__label">Horizontal</span>
+          <div class="bm-gen__stage" data-bm-gen-stage>
+            <svg data-bm-gen-svg viewBox="-2.85 -49.83 390 108" aria-hidden="true"></svg>
+          </div>
+          <div class="bm-gen__descargas">
+            <a data-bm-gen-dl="svg" download>SVG &darr;</a>
+            <a data-bm-gen-dl="png" download>PNG &darr;</a>
+            <a data-bm-gen-dl="jpg" download>JPG &darr;</a>
+          </div>
+        </div>
+        <div class="bm-gen__item" data-bm-gen-item="principal">
+          <span class="bm-gen__label">Vertical</span>
+          <div class="bm-gen__stage" data-bm-gen-stage>
+            <svg data-bm-gen-svg viewBox="-6 -55.1 166 144" aria-hidden="true"></svg>
+          </div>
+          <div class="bm-gen__descargas">
+            <a data-bm-gen-dl="svg" download>SVG &darr;</a>
+            <a data-bm-gen-dl="png" download>PNG &darr;</a>
+            <a data-bm-gen-dl="jpg" download>JPG &darr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script is:inline data-astro-rerun src="/js/generador-marca.js?v=4"></script>
+
     <section>
       <h2>Monograma</h2>
       <div class="bm-grid bm-grid--4">
         <figure class="bm-item">
           <div class="bm-stage bm-stage--vert" style="background:#ffffff">
-            <img src="/assets/marca/monograma-estrella-s.svg?v=11" alt="Monograma, Diagonal 135° · S blanca" />
+            <img src="/assets/marca/monograma-estrella-s.svg?v=11" alt="Monograma, Diagonal 135°" />
           </div>
           <figcaption>
-            <span>Diagonal 135° · S blanca</span>
+            <span>Diagonal 135°</span>
             <span class="bm-dl">
               <a href="/assets/marca/monograma-estrella-s.svg" download="sumar-andalucia-monograma-estrella-s.svg">SVG &darr;</a>
               <a href="#" data-export="png" data-src="/assets/marca/monograma-estrella-s.svg" data-name="sumar-andalucia-monograma-estrella-s.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/monograma-estrella-s.svg" data-name="sumar-andalucia-monograma-estrella-s.jpg">JPG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/monograma-estrella-s.svg" data-bg="#FAFAFA" data-name="sumar-andalucia-monograma-estrella-s.jpg">JPG &darr;</a>
             </span>
           </figcaption>
         </figure>
@@ -151,11 +203,11 @@ import '../styles/base.css';
             <img src="/assets/marca/monograma-cruce-estrella-s-45.svg?v=15" alt="Monograma, Diagonal 45° · S blanca, relleno Cruce estrecho (12%)" />
           </div>
           <figcaption>
-            <span>Diagonal 45° · S blanca · Cruce estrecho (12%)</span>
+            <span>Diagonal 45° · Cruce estrecho</span>
             <span class="bm-dl">
               <a href="/assets/marca/monograma-cruce-estrella-s-45.svg" download="sumar-andalucia-monograma-cruce-estrella-s-45.svg">SVG &darr;</a>
               <a href="#" data-export="png" data-src="/assets/marca/monograma-cruce-estrella-s-45.svg" data-name="sumar-andalucia-monograma-cruce-estrella-s-45.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/monograma-cruce-estrella-s-45.svg" data-name="sumar-andalucia-monograma-cruce-estrella-s-45.jpg">JPG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/monograma-cruce-estrella-s-45.svg" data-bg="#FAFAFA" data-name="sumar-andalucia-monograma-cruce-estrella-s-45.jpg">JPG &darr;</a>
             </span>
           </figcaption>
         </figure>
@@ -164,11 +216,11 @@ import '../styles/base.css';
             <img src="/assets/marca/monograma-rosa-s.svg?v=1" alt="Monograma, gradiente rosa, S blanca" />
           </div>
           <figcaption>
-            <span>Gradiente rosa · S blanca</span>
+            <span>Gradiente rosa</span>
             <span class="bm-dl">
               <a href="/assets/marca/monograma-rosa-s.svg" download="sumar-andalucia-monograma-rosa-s.svg">SVG &darr;</a>
               <a href="#" data-export="png" data-src="/assets/marca/monograma-rosa-s.svg" data-name="sumar-andalucia-monograma-rosa-s.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/monograma-rosa-s.svg" data-name="sumar-andalucia-monograma-rosa-s.jpg">JPG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/monograma-rosa-s.svg" data-bg="#FAFAFA" data-name="sumar-andalucia-monograma-rosa-s.jpg">JPG &darr;</a>
             </span>
           </figcaption>
         </figure>
@@ -177,56 +229,132 @@ import '../styles/base.css';
             <img src="/assets/marca/monograma-verde-s.svg?v=1" alt="Monograma, gradiente verde, S blanca" />
           </div>
           <figcaption>
-            <span>Gradiente verde · S blanca</span>
+            <span>Gradiente verde</span>
             <span class="bm-dl">
               <a href="/assets/marca/monograma-verde-s.svg" download="sumar-andalucia-monograma-verde-s.svg">SVG &darr;</a>
               <a href="#" data-export="png" data-src="/assets/marca/monograma-verde-s.svg" data-name="sumar-andalucia-monograma-verde-s.png">PNG &darr;</a>
-              <a href="#" data-export="jpg" data-src="/assets/marca/monograma-verde-s.svg" data-name="sumar-andalucia-monograma-verde-s.jpg">JPG &darr;</a>
+              <a href="#" data-export="jpg" data-src="/assets/marca/monograma-verde-s.svg" data-bg="#FAFAFA" data-name="sumar-andalucia-monograma-verde-s.jpg">JPG &darr;</a>
             </span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <section>
+            <section>
+      <h2>Fuente y colores</h2>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:stretch">
+        <div style="display:grid;grid-template-rows:1fr 1fr;gap:1rem">
+          <div class="bm-swatch" style="background:#ffffff;color:#111111;aspect-ratio:auto;min-height:0;padding:10px 16px;border:1px solid rgba(17,17,17,.1);flex-direction:row;align-items:center;justify-content:space-between;gap:1rem">
+            <div style="display:flex;align-items:center;gap:1rem">
+              <span style="font-family:var(--sans);font-weight:600;font-size:34px;line-height:1">Aa</span>
+              <div style="display:grid;gap:2px">
+                <span style="font-family:var(--sans);font-size:13px">Roobert TRIAL</span>
+                <span style="font-family:var(--sans);font-size:12px;color:#6C7074">Regular · Medium · SemiBold</span>
+              </div>
+            </div>
+            <a href="/assets/fonts/roobert-trial.zip" download style="font-family:var(--mono);font-size:12px;color:#111;text-decoration:underline;white-space:nowrap">Descargar familia TRIAL ↓</a>
+          </div>
+          <div class="bm-swatch" style="background:#ffffff;color:#111111;aspect-ratio:auto;min-height:0;padding:10px 16px;border:1px solid rgba(17,17,17,.1);flex-direction:row;align-items:center;justify-content:space-between;gap:1rem">
+            <div style="display:flex;align-items:center;gap:1rem">
+              <span style="font-family:var(--mono);font-weight:400;font-size:34px;line-height:1">Aa</span>
+              <div style="display:grid;gap:2px">
+                <span style="font-family:var(--mono);font-size:13px">Roobert Mono</span>
+                <span style="font-family:var(--mono);font-size:12px;color:#6C7074">Regular · Medium · SemiBold</span>
+              </div>
+            </div>
+            <a href="/assets/fonts/roobert-mono-trial.zip" download style="font-family:var(--mono);font-size:12px;color:#111;text-decoration:underline;white-space:nowrap">Descargar familia Mono ↓</a>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem">
+          <button type="button" class="bm-swatch bm-copy" data-hex="#E51C54" aria-label="Copiar #E51C54" style="background:#E51C54;color:#ffffff;flex-direction:row;justify-content:space-between;align-items:center;padding:.45rem .8rem;font-size:.8rem;width:100%;text-align:left;cursor:pointer;font-family:inherit;aspect-ratio:auto">
+            <span>Rosa Sumar</span>
+            <span>#E51C54</span>
+          </button>
+          <button type="button" class="bm-swatch bm-copy" data-hex="#F195B8" aria-label="Copiar #F195B8" style="background:#F195B8;color:#111111;flex-direction:row;justify-content:space-between;align-items:center;padding:.45rem .8rem;font-size:.8rem;width:100%;text-align:left;cursor:pointer;font-family:inherit;aspect-ratio:auto">
+            <span>Rosa palo secundario</span>
+            <span>#F195B8</span>
+          </button>
+          <button type="button" class="bm-swatch bm-copy" data-hex="#1E7E52" aria-label="Copiar #1E7E52" style="background:#1E7E52;color:#ffffff;flex-direction:row;justify-content:space-between;align-items:center;padding:.45rem .8rem;font-size:.8rem;width:100%;text-align:left;cursor:pointer;font-family:inherit;aspect-ratio:auto">
+            <span>Verde Andalucía</span>
+            <span>#1E7E52</span>
+          </button>
+          <button type="button" class="bm-swatch bm-copy" data-hex="#9DC395" aria-label="Copiar #9DC395" style="background:#9DC395;color:#111111;flex-direction:row;justify-content:space-between;align-items:center;padding:.45rem .8rem;font-size:.8rem;width:100%;text-align:left;cursor:pointer;font-family:inherit;aspect-ratio:auto">
+            <span>Verde claro</span>
+            <span>#9DC395</span>
+          </button>
+          <button type="button" class="bm-swatch bm-copy" data-hex="#111111" aria-label="Copiar #111111" style="background:#111111;color:#ffffff;flex-direction:row;justify-content:space-between;align-items:center;padding:.45rem .8rem;font-size:.8rem;width:100%;text-align:left;cursor:pointer;font-family:inherit;aspect-ratio:auto">
+            <span>Negro tinta</span>
+            <span>#111111</span>
+          </button>
+          <button type="button" class="bm-swatch bm-copy" data-hex="#6C7074" aria-label="Copiar #6C7074" style="background:#6C7074;color:#ffffff;flex-direction:row;justify-content:space-between;align-items:center;padding:.45rem .8rem;font-size:.8rem;width:100%;text-align:left;cursor:pointer;font-family:inherit;aspect-ratio:auto">
+            <span>Gris texto</span>
+            <span>#6C7074</span>
+          </button>
+          <button type="button" class="bm-swatch bm-copy" data-hex="#E2E2DF" aria-label="Copiar #E2E2DF" style="background:#E2E2DF;color:#111111;flex-direction:row;justify-content:space-between;align-items:center;padding:.45rem .8rem;font-size:.8rem;width:100%;text-align:left;cursor:pointer;font-family:inherit;aspect-ratio:auto">
+            <span>Línea</span>
+            <span>#E2E2DF</span>
+          </button>
+          <button type="button" class="bm-swatch bm-copy" data-hex="#F4F3F1" aria-label="Copiar #F4F3F1" style="background:#F4F3F1;color:#111111;flex-direction:row;justify-content:space-between;align-items:center;padding:.45rem .8rem;font-size:.8rem;width:100%;text-align:left;cursor:pointer;font-family:inherit;aspect-ratio:auto">
+            <span>Fondo claro</span>
+            <span>#F4F3F1</span>
+          </button>
+          <p style="font-family:var(--mono);font-size:12px;color:#6C7074;margin:.5rem 0 0">Pulsa una muestra para copiar su hexadecimal.</p>
+        </div>
+      </div>
+    </section>
+
+    <script is:inline data-astro-rerun>
+      (function(){
+        if (window.__sumarCopyBound) return;
+        window.__sumarCopyBound = true;
+        document.addEventListener('click', function(e){
+          var b = e.target.closest && e.target.closest('.bm-copy');
+          if (!b) return;
+          var hex = b.getAttribute('data-hex').replace('#', '');
+          var done = function(){
+            var old = b.getAttribute('data-label') || b.lastElementChild.textContent;
+            b.setAttribute('data-label', old);
+            b.lastElementChild.textContent = 'Copiado';
+            setTimeout(function(){ b.lastElementChild.textContent = old; }, 1200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(hex).then(done, done);
+          } else {
+            var t = document.createElement('textarea'); t.value = hex; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done();
+          }
+        });
+      })();
+    </script>
+
+<section>
       <h2>Gradientes de la web</h2>
       <div class="bm-grid bm-grid--4">
         <div class="bm-swatch" style="background-image:url('/assets/grain-alpha.png'),linear-gradient(135deg,#E51C54 0%,#F195B8 100%);background-size:96px 96px,100% 100%">
           <span>Gradiente Rosa Sumar</span>
           <span>#E51C54 → #F195B8</span>
+          <button type="button" class="bm-grad-dl" data-grad="rosa" style="background:none;border:0;padding:0;margin-top:6px;color:inherit;font-family:var(--mono);font-size:12px;text-decoration:underline;cursor:pointer;text-align:left">PNG grande 3200×2000 ↓</button>
         </div>
         <div class="bm-swatch" style="background-image:url('/assets/grain-alpha.png'),linear-gradient(135deg,#1E7E52 0%,#9DC395 100%);background-size:96px 96px,100% 100%">
           <span>Gradiente Verde Andalucía</span>
           <span>#1E7E52 → #9DC395</span>
+          <button type="button" class="bm-grad-dl" data-grad="verde" style="background:none;border:0;padding:0;margin-top:6px;color:inherit;font-family:var(--mono);font-size:12px;text-decoration:underline;cursor:pointer;text-align:left">PNG grande 3200×2000 ↓</button>
         </div>
-        <div class="bm-swatch" style="background-image:url('/assets/grain-alpha.png'),linear-gradient(135deg,#E51C54 0%,#F195B8 38%,#EFE3C8 50%,#9DC395 62%,#1E7E52 100%);background-size:96px 96px,100% 100%">
-          <span>Rosa y Verde</span>
-          <span>#E51C54 → #EFE3C8 → #1E7E52</span>
+        <div class="bm-swatch" style="position:relative;overflow:hidden;background-color:#e51c55;background-image:radial-gradient(58% 95% at 92% 38%,rgba(126,178,92,.85) 0%,rgba(126,178,92,.32) 52%,rgba(126,178,92,0) 82%),radial-gradient(60% 95% at 8% 72%,rgba(229,28,85,.92) 0%,rgba(241,149,184,.44) 54%,rgba(241,149,184,0) 84%),linear-gradient(95deg,#e51c55 0%,#ef5e8d 28%,#f7b7a3 48%,#e9e4a8 66%,#9ac284 84%,#7db25d 100%)">
+          <span style="position:relative">Cruce estrecho (12%)</span>
+          <span style="position:relative">#E51C54 · #EF5E8D · #F7B7A3 · #E9E4A8 · #9AC284 · #7DB25D</span>
+          <button type="button" class="bm-grad-dl" data-grad="cruce" style="background:none;border:0;padding:0;margin-top:6px;color:inherit;font-family:var(--mono);font-size:12px;text-decoration:underline;cursor:pointer;text-align:left">PNG grande 3200×2000 ↓</button>
         </div>
-        <div class="bm-swatch" style="background:#111111">
-          <span>Negro tinta</span>
-          <span>#111111</span>
+
+        <div class="bm-swatch" style="position:relative;overflow:hidden;background-color:#e51c55;background-image:radial-gradient(58% 95% at 92% 38%,rgba(126,178,92,.85) 0%,rgba(126,178,92,.32) 52%,rgba(126,178,92,0) 82%),radial-gradient(60% 95% at 8% 72%,rgba(229,28,85,.92) 0%,rgba(241,149,184,.44) 54%,rgba(241,149,184,0) 84%),linear-gradient(95deg,#e51c55 0%,#ef5e8d 28%,#f7b7a3 48%,#e9e4a8 66%,#9ac284 84%,#7db25d 100%)">
+          <div aria-hidden="true" style="position:absolute;inset:0;background:url('/assets/grain-soft.webp') repeat;background-size:90px 90px;mix-blend-mode:overlay;opacity:.2"></div>
+          <span style="position:relative">Cruce estrecho con grano</span>
+          <span style="position:relative">#E51C54 · #EF5E8D · #F7B7A3 · #E9E4A8 · #9AC284 · #7DB25D</span>
+          <button type="button" class="bm-grad-dl" data-grad="cruce-grano" style="background:none;border:0;padding:0;margin-top:6px;color:inherit;font-family:var(--mono);font-size:12px;text-decoration:underline;cursor:pointer;text-align:left">PNG grande 3200×2000 ↓</button>
         </div>
-      </div>
+
+              </div>
     </section>
 
-    <section>
-      <h2>Alternativas cromáticas (rosa + verde predominantes)</h2>
-      <div class="bm-grid bm-grid--4">
-        <div class="bm-swatch" style="position:relative;overflow:hidden;background:#e51c55"><div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(58% 95% at 92% 38%,rgba(126,178,92,.85) 0%,rgba(126,178,92,.32) 52%,rgba(126,178,92,0) 82%),radial-gradient(60% 95% at 8% 72%,rgba(229,28,85,.92) 0%,rgba(241,149,184,.44) 54%,rgba(241,149,184,0) 84%),linear-gradient(95deg,#e51c55 0%,#ef5e8d 28%,#f7b7a3 48%,#e9e4a8 66%,#9ac284 84%,#7db25d 100%)"></div><div aria-hidden="true" style="position:absolute;inset:0;background:url('/assets/grain-soft.webp') repeat;background-size:220px 220px;mix-blend-mode:overlay;opacity:.55"></div><span style="position:relative">Cruce estrecho (12%)</span>
-          <span style="position:relative">Rosa 44% · Verde 44%</span>
-        </div>
-        <div class="bm-swatch" style="background-image:url('/assets/grain-alpha.png'),linear-gradient(135deg,#E51C54 0%,#F195B8 46%,#9DC395 54%,#1E7E52 100%);background-size:72px 72px,100% 100%">
-          <span>Corte con grano</span>
-          <span>#E51C54 → #1E7E52 (46–54%)</span>
-        </div>
-        <div class="bm-swatch" style="background-color:#1E7E52;background-image:url('/assets/grain-alpha.png'),radial-gradient(95% 95% at 15% 15%,#E51C54 0%,#F195B8 46%,rgba(241,149,184,0) 58%),linear-gradient(135deg,#9DC395 0%,#1E7E52 100%);background-size:96px 96px,100% 100%,100% 100%">
-          <span>Superposición radial</span>
-          <span>Rosa sobre Verde</span>
-        </div>
-      </div>
-    </section>
-  </main>
 <script is:inline data-astro-rerun>
     const navToggle = document.querySelector('.nav-toggle');
     const mobileNav = document.getElementById('mobile-nav');
@@ -245,15 +373,19 @@ import '../styles/base.css';
         const name = link.getAttribute('data-name');
         const res = await fetch(src);
         const svgText = await res.text();
-        const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
+        const vbMatch = svgText.match(/viewBox="([^"]+)"/);
+        const parts = vbMatch[1].trim().split(/[\s,]+/).map(Number);
+        const pad = 80;
+        const innerW = 1600;
+        const innerH = Math.round(innerW * parts[3] / parts[2]);
+        const w = innerW + pad * 2;
+        const h = innerH + pad * 2;
+        const sized = svgText.replace(/<svg([^>]*)>/, (m, attrs) => '<svg' + attrs.replace(/\s(width|height)=["][^"]*["]/g, '') + ' width="' + innerW + '" height="' + innerH + '">');
+        const url = URL.createObjectURL(new Blob([sized], { type: 'image/svg+xml;charset=utf-8' }));
         const img = new Image();
+        img.width = innerW;
+        img.height = innerH;
         img.onload = () => {
-          const pad = 80;
-          const targetW = 1600;
-          const scale = targetW / img.naturalWidth;
-          const w = Math.round(img.naturalWidth * scale) + pad * 2;
-          const h = Math.round(img.naturalHeight * scale) + pad * 2;
           const canvas = document.createElement('canvas');
           canvas.width = w;
           canvas.height = h;
@@ -262,7 +394,7 @@ import '../styles/base.css';
             ctx.fillStyle = link.getAttribute('data-bg') || '#ffffff';
             ctx.fillRect(0, 0, w, h);
           }
-          ctx.drawImage(img, pad, pad, w - pad * 2, h - pad * 2);
+          ctx.drawImage(img, pad, pad, innerW, innerH);
           URL.revokeObjectURL(url);
           canvas.toBlob((out) => {
             const a = document.createElement('a');
@@ -275,5 +407,245 @@ import '../styles/base.css';
       });
     });
   </script>
+    <script is:inline data-astro-rerun>
+      (function(){
+        if (window.__sumarGradBound) return;
+        window.__sumarGradBound = true;
+        var W = 3200, H = 2000;
+        function lin(ctx, deg, stops){
+          var a = deg * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a);
+          var L = Math.abs(W*dx) + Math.abs(H*dy), cx = W/2, cy = H/2;
+          var g = ctx.createLinearGradient(cx - dx*L/2, cy - dy*L/2, cx + dx*L/2, cy + dy*L/2);
+          stops.forEach(function(st){ g.addColorStop(st[0], st[1]); });
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        }
+        function ell(ctx, cxp, cyp, rxp, ryp, stops){
+          var cx = W*cxp, cy = H*cyp, rx = W*rxp, ry = H*ryp;
+          ctx.save(); ctx.translate(cx, cy); ctx.scale(rx, ry);
+          var g = ctx.createRadialGradient(0,0,0,0,0,1);
+          stops.forEach(function(st){ g.addColorStop(st[0], st[1]); });
+          ctx.fillStyle = g; ctx.fillRect(-cx/rx, -cy/ry, W/rx, H/ry); ctx.restore();
+        }
+        function grain(ctx, src, alpha, mode){
+          return new Promise(function(res){
+            var img = new Image();
+            img.onload = function(){
+              var p = ctx.createPattern(img, 'repeat');
+              p.setTransform(new DOMMatrix().scaleSelf(2));
+              ctx.save(); ctx.globalCompositeOperation = mode; ctx.globalAlpha = alpha;
+              ctx.fillStyle = p; ctx.fillRect(0, 0, W, H); ctx.restore(); res();
+            };
+            img.onerror = function(){ res(); };
+            img.src = src;
+          });
+        }
+        var cruceBase = function(ctx){
+          lin(ctx, 95, [[0,'#e51c55'],[.28,'#ef5e8d'],[.48,'#f7b7a3'],[.66,'#e9e4a8'],[.84,'#9ac284'],[1,'#7db25d']]);
+          ell(ctx, .08, .72, .60, .95, [[0,'rgba(229,28,85,.92)'],[.54,'rgba(241,149,184,.44)'],[.84,'rgba(241,149,184,0)']]);
+          ell(ctx, .92, .38, .58, .95, [[0,'rgba(126,178,92,.85)'],[.52,'rgba(126,178,92,.32)'],[.82,'rgba(126,178,92,0)']]);
+        };
+        var recipes = {
+          'rosa': function(ctx){ lin(ctx, 135, [[0,'#E51C54'],[1,'#F195B8']]); return grain(ctx, '/assets/grain-alpha.png', .2, 'source-over'); },
+          'verde': function(ctx){ lin(ctx, 135, [[0,'#1E7E52'],[1,'#9DC395']]); return grain(ctx, '/assets/grain-alpha.png', .2, 'source-over'); },
+          'cruce': function(ctx){ cruceBase(ctx); return Promise.resolve(); },
+          'cruce-grano': function(ctx){ cruceBase(ctx); return grain(ctx, '/assets/grain-soft.webp', .5, 'overlay'); }
+        };
+        document.addEventListener('click', function(e){
+          var b = e.target.closest && e.target.closest('.bm-grad-dl');
+          if (!b) return;
+          var key = b.getAttribute('data-grad');
+          var c = document.createElement('canvas'); c.width = W; c.height = H;
+          var ctx = c.getContext('2d');
+          recipes[key](ctx).then(function(){
+            c.toBlob(function(blob){
+              var a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              a.download = 'sumar-andalucia-gradiente-' + key + '.png';
+              a.click();
+            }, 'image/png');
+          });
+        });
+      })();
+    </script>
+
+    <section class="bm-grad" data-bm-grad>
+      <h2>Constructor de gradientes</h2>
+      <div class="bm-grad__layout">
+        <div class="bm-gen__controles">
+          <div class="bm-gen__campo">
+            <span class="bm-gen__label">Gradiente y grano</span>
+            <div class="bm-gen__botones" role="group" aria-label="Gradiente">
+              <button type="button" data-grad-set="preset" data-val="cruce" aria-pressed="true">Cruce estrecho</button>
+              <button type="button" data-grad-set="preset" data-val="rosa" aria-pressed="false">Rosa Sumar</button>
+              <button type="button" data-grad-set="preset" data-val="verde" aria-pressed="false">Verde Andalucía</button>
+              <button type="button" data-grad-set="grano" data-val="false" aria-pressed="true">Sin grano</button>
+              <button type="button" data-grad-set="grano" data-val="true" aria-pressed="false">Con grano</button>
+            </div>
+          </div>
+          <div class="bm-gen__campo">
+            <span class="bm-gen__label">Grado <span data-grad-angulo-valor>95°</span></span>
+            <input type="range" min="0" max="360" value="95" step="1" data-grad-angulo aria-label="Grado del gradiente" />
+          </div>
+          <div class="bm-gen__campo">
+            <span class="bm-gen__label">Desplazamiento horizontal <span data-grad-dx-valor>0%</span></span>
+            <input type="range" min="-50" max="50" value="0" step="1" data-grad-dx aria-label="Desplazamiento horizontal" />
+          </div>
+          <div class="bm-gen__campo">
+            <span class="bm-gen__label">Desplazamiento vertical <span data-grad-dy-valor>0%</span></span>
+            <input type="range" min="-50" max="50" value="0" step="1" data-grad-dy aria-label="Desplazamiento vertical" />
+          </div>
+          <div class="bm-grad__acciones">
+            <button type="button" data-grad-png>Descargar PNG 3200×2000 &darr;</button>
+            <button type="button" data-grad-css>Copiar CSS</button>
+          </div>
+        </div>
+        <div class="bm-grad__preview" data-grad-preview>
+          <div class="bm-grad__grano" data-grad-grain></div>
+        </div>
+      </div>
+    </section>
+    <script is:inline data-astro-rerun>
+      (function(){
+        var W = 3200, H = 2000;
+        var PRESETS = {
+          cruce: { deg: 95, grano: false, grain: { size: 220, alpha: 0.5 }, base: [[0,'#e51c55'],[0.28,'#ef5e8d'],[0.48,'#f7b7a3'],[0.66,'#e9e4a8'],[0.84,'#9ac284'],[1,'#7db25d']], blobs: [
+            { cx: 8, cy: 72, rx: 60, ry: 95, stops: [[0,'rgba(229,28,85,0.92)'],[0.54,'rgba(241,149,184,0.44)'],[0.84,'rgba(241,149,184,0)']] },
+            { cx: 92, cy: 38, rx: 58, ry: 95, stops: [[0,'rgba(126,178,92,0.85)'],[0.52,'rgba(126,178,92,0.32)'],[0.82,'rgba(126,178,92,0)']] }
+          ] },
+          rosa: { deg: 125, grano: true, grain: { size: 220, alpha: 0.5 }, base: [[0,'#e51c55'],[0.5,'#ef5e8d'],[1,'#f7b7a3']], blobs: [
+            { cx: 8, cy: 90, rx: 70, ry: 90, stops: [[0,'rgba(241,149,184,0.9)'],[0.7,'rgba(241,149,184,0)']] }
+          ] },
+          verde: { deg: 125, grano: true, grain: { size: 220, alpha: 0.5 }, base: [[0,'#1E7E52'],[0.55,'#7db25d'],[1,'#9ac284']], blobs: [
+            { cx: 90, cy: 15, rx: 70, ry: 90, stops: [[0,'rgba(158,200,130,0.9)'],[0.7,'rgba(158,200,130,0)']] }
+          ] }
+        };
+        var st = { preset: 'cruce', angulo: 95, grano: false, dx: 0, dy: 0 };
+        function stopsCss(list) { return list.map(function(s) { return s[1] + ' ' + (s[0] * 100) + '%'; }).join(', '); }
+        function layers() {
+          var p = PRESETS[st.preset];
+          var parts = p.blobs.map(function(b) {
+            return 'radial-gradient(' + b.rx + '% ' + b.ry + '% at ' + (b.cx + st.dx) + '% ' + (b.cy + st.dy) + '%, ' + stopsCss(b.stops) + ')';
+          });
+          parts.push('linear-gradient(' + st.angulo + 'deg, ' + stopsCss(p.base) + ')');
+          return parts.join(', ');
+        }
+        function sync() {
+          var root = document.querySelector('[data-bm-grad]');
+          if (!root) return;
+          root.querySelector('[data-grad-preview]').style.background = layers();
+          var gEl = root.querySelector('[data-grad-grain]'), gr = PRESETS[st.preset].grain;
+          gEl.style.display = st.grano ? 'block' : 'none';
+          gEl.style.backgroundSize = gr.size + 'px ' + gr.size + 'px';
+          gEl.style.opacity = gr.alpha;
+          root.querySelector('[data-grad-angulo-valor]').textContent = st.angulo + '°';
+          root.querySelector('[data-grad-angulo]').value = st.angulo;
+          root.querySelector('[data-grad-dx-valor]').textContent = st.dx + '%';
+          root.querySelector('[data-grad-dx]').value = st.dx;
+          root.querySelector('[data-grad-dy-valor]').textContent = st.dy + '%';
+          root.querySelector('[data-grad-dy]').value = st.dy;
+          root.querySelectorAll('[data-grad-set]').forEach(function(b) {
+            var k = b.getAttribute('data-grad-set');
+            var cur = k === 'grano' ? String(st.grano) : st[k];
+            b.setAttribute('aria-pressed', String(cur === b.getAttribute('data-val')));
+          });
+        }
+        function render() {
+          return new Promise(function(resolve) {
+            var p = PRESETS[st.preset], gr = p.grain;
+            var c = document.createElement('canvas');
+            c.width = W; c.height = H;
+            var x = c.getContext('2d');
+            var a = st.angulo * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a), L = Math.abs(W * dx) + Math.abs(H * dy);
+            var g = x.createLinearGradient(W / 2 - dx * L / 2, H / 2 - dy * L / 2, W / 2 + dx * L / 2, H / 2 + dy * L / 2);
+            p.base.forEach(function(s) { g.addColorStop(s[0], s[1]); });
+            x.fillStyle = g;
+            x.fillRect(0, 0, W, H);
+            p.blobs.forEach(function(b) {
+              var rx = W * b.rx / 100, ry = H * b.ry / 100;
+              x.save();
+              x.translate(W * (b.cx + st.dx) / 100, H * (b.cy + st.dy) / 100);
+              x.scale(rx, ry);
+              var rg = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+              b.stops.forEach(function(s) { rg.addColorStop(s[0], s[1]); });
+              x.fillStyle = rg;
+              x.fillRect(-10, -10, 20, 20);
+              x.restore();
+            });
+            if (!st.grano) { c.toBlob(resolve, 'image/png'); return; }
+            var img = new Image();
+            img.onload = function() {
+              var pat = x.createPattern(img, 'repeat');
+              pat.setTransform(new DOMMatrix().scaleSelf((gr.size * W / 720) / img.naturalWidth));
+              x.save(); x.globalCompositeOperation = 'overlay'; x.globalAlpha = gr.alpha;
+              x.fillStyle = pat; x.fillRect(0, 0, W, H); x.restore();
+              c.toBlob(resolve, 'image/png');
+            };
+            img.src = '/assets/grain-soft.webp';
+          });
+        }
+        if (!window.__sumarGradCtorBound) {
+          window.__sumarGradCtorBound = true;
+          document.addEventListener('click', function(e) {
+            var root = document.querySelector('[data-bm-grad]');
+            if (!root) return;
+            var b = e.target.closest && e.target.closest('[data-grad-set]');
+            if (b && root.contains(b)) {
+              var k = b.getAttribute('data-grad-set'), v = b.getAttribute('data-val');
+              if (k === 'grano') { st.grano = v === 'true'; }
+              else if (k === 'preset') { st.preset = v; st.angulo = PRESETS[v].deg; st.grano = PRESETS[v].grano; st.dx = 0; st.dy = 0; }
+              sync(); return;
+            }
+            var p = e.target.closest && e.target.closest('[data-grad-png]');
+            if (p && root.contains(p)) {
+              render().then(function(blob) {
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'sumar-andalucia-gradiente-' + st.preset + (st.grano ? '-grano' : '') + '.png';
+                a.click();
+              });
+              return;
+            }
+            var cb = e.target.closest && e.target.closest('[data-grad-css]');
+            if (cb && root.contains(cb)) {
+              if (navigator.clipboard) navigator.clipboard.writeText('background: ' + layers() + ';');
+              cb.textContent = 'Copiado';
+              setTimeout(function() { cb.textContent = 'Copiar CSS'; }, 1200);
+            }
+          });
+          document.addEventListener('input', function(e) {
+            if (e.target.matches && e.target.matches('[data-grad-angulo]')) { st.angulo = Number(e.target.value); sync(); }
+            if (e.target.matches && e.target.matches('[data-grad-dx]')) { st.dx = Number(e.target.value); sync(); }
+            if (e.target.matches && e.target.matches('[data-grad-dy]')) { st.dy = Number(e.target.value); sync(); }
+          });
+        }
+        sync();
+        document.addEventListener('astro:page-load', sync);
+      })();
+    </script>
+    </div>
+
+    <div class="bm-vista" data-vista="redes" hidden>
+      <section class="bm-redes" id="redes-sociales">
+        <h2>Redes sociales</h2>
+        <RedesSimulador />
+      </section>
+    </div>
+    <script is:inline src="/js/redes.js?v=1" data-astro-rerun></script>
+    <script is:inline data-astro-rerun>
+      (function(){
+        function muestra(v){
+          document.querySelectorAll('[data-vista]').forEach(function(el){ el.hidden = el.dataset.vista !== v; });
+          document.querySelectorAll('[data-vista-btn]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.vistaBtn === v)); });
+          window.scrollTo(0, 0);
+        }
+        document.querySelectorAll('[data-vista-btn]').forEach(function(b){
+          if (b.dataset.bound) return;
+          b.dataset.bound = '1';
+          b.addEventListener('click', function(){ muestra(b.dataset.vistaBtn); });
+        });
+        muestra('identidad');
+      })();
+    </script>
+  </main>
   <SiteFooter />
 </Base>

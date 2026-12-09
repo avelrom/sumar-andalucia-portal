@@ -29,7 +29,22 @@ const {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://avelrom.github.io/assets/og-general.jpg" />
     <link id="favicon" rel="icon" type="image/svg+xml" href="/assets/marca/monograma-rosa-s.svg?v=1" />
-    <script is:inline data-astro-rerun>(function(){var f=["/assets/marca/monograma-rosa-s.svg?v=1","/assets/marca/monograma-verde-s.svg?v=1"];document.getElementById("favicon").href=f[Math.floor(Math.random()*f.length)];})();</script>
+    <script is:inline data-astro-rerun>(function(){
+      function aplica(){
+        var verde;
+        try {
+          var guardado = localStorage.getItem("sumar-favicon");
+          if (!guardado) { guardado = Math.random() < 0.5 ? "verde" : "rosa"; localStorage.setItem("sumar-favicon", guardado); }
+          verde = guardado === "verde";
+        } catch (e) { verde = false; }
+        document.getElementById("favicon").href = verde ? "/assets/marca/monograma-verde-s.svg?v=1" : "/assets/marca/monograma-rosa-s.svg?v=1";
+        document.querySelectorAll("img[data-logo-favicon]").forEach(function(img){
+          img.src = verde ? img.dataset.logoVerde : img.dataset.logoRosa;
+        });
+      }
+      aplica();
+      if (!window.__sumarFaviconBound) { window.__sumarFaviconBound = true; document.addEventListener("astro:page-load", aplica); }
+    })();</script>
     
     <ClientRouter />
     <slot name="head" />

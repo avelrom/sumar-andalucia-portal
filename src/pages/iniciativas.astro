@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/home.css';
+import '../styles/base.css';
+import '../styles/iniciativas.css';
+---
+<Base title="Iniciativas · Sumar Andalucía">
+  <SiteHeader active="iniciativas" />
+  <main class="ini">
+    <header class="ini__head wrap">
+      <h1 class="ini__title">Impulsamos proyectos de participación ciudadana para llevar a las instituciones los problemas de la calle.</h1>
+    </header>
+
+    <section class="ini__grid wrap" aria-label="Listado de iniciativas">
+      <article class="ini-card">
+        <a class="ini-card__visual" href="https://macbook-air-de-antonio.tail10570a.ts.net:8443/" target="_blank" rel="noopener" aria-label="Ver la iniciativa ¿Qué Sevilla quieres?">
+          <img src="/assets/iniciativas/sevilla-home.png" alt="Portada de la iniciativa ¿Qué Sevilla quieres?" width="1280" height="800" loading="lazy" />
+          <span class="ini-card__tag">Sevilla</span>
+        </a>
+        <div class="ini-card__body">
+          <h2 class="ini-card__title">¿Qué Sevilla quieres?</h2>
+          <p class="ini-card__text">Una plataforma para proponer, votar y debatir ideas sobre la ciudad que queremos.</p>
+          <a class="ini-card__link" href="https://macbook-air-de-antonio.tail10570a.ts.net:8443/" target="_blank" rel="noopener">Ver la iniciativa ↗</a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

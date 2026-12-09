@@ -780,6 +780,9 @@ body {
 .news-grid[data-view="list"] .news-card {
   flex-direction: row;
   align-items: stretch;
+}
+
+.news-grid[data-view="list"] .news-card:first-child {
   border-top: 1px solid #e2e2df;
 }
 
@@ -909,7 +912,7 @@ body {
   flex-direction: row;
   align-items: stretch;
   background: #ffffff;
-  border-bottom: 1px solid #e2e2df;
+  border-bottom: 1px solid #f5f5f3;
   transition: background-color 0.35s ease;
 }
 
@@ -1055,7 +1058,7 @@ body {
   position: relative;
   background-color: #ffffff;
   background-image: none;
-  border-bottom: 1px solid #e2e2df;
+  border-bottom: 1px solid #f5f5f3;
 }
 
 .news-grid[data-view="list"] .news-card--newsletter .news-card__media {

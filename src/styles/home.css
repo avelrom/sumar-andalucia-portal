@@ -131,7 +131,7 @@
     }
 
     .brand-mark {
-      height: 40px;
+      height: 52px;
       width: auto;
     }
 
@@ -613,7 +613,7 @@
     .qs-title {
       font-family: var(--sans);
       font-weight: 600;
-      font-size: clamp(2rem, 3vw, 2.9rem);
+      font-size: clamp(2rem, 3vw, 2.7rem);
       line-height: 1.08;
       letter-spacing: -0.03em;
       color: var(--ink);
@@ -623,7 +623,7 @@
     .qs-col {
       font-family: var(--mono);
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.85;
       color: var(--ink);
       display: flex;
       flex-direction: column;
@@ -888,7 +888,7 @@
     .solutions-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.72fr);
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       gap: 56px;
       align-items: center;
     }
@@ -1995,4 +1995,29 @@
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+}
+
+
+/* Botón de militancia con el precio debajo */
+.militante-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.militante-action .militante-price {
+  margin: 10px 0 0;
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .militante-action {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .militante-action .militante-price {
+    text-align: left;
+  }
 }
