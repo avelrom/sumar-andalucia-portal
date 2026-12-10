@@ -33,6 +33,8 @@
   // (cap-height ~19.3 unidades ahí, más grande que en la vertical — son logotipos distintos).
   // Píxeles por unidad del viewBox en las descargas (PNG/JPG y tamaño propio del SVG).
   const ESCALA_EXPORT = 6;
+  // Proporción del lado del JPG que ocupa el logotipo (0,6 = 60 %): el resto es margen para avatares.
+  const MARGEN_AVATAR = 0.6;
   const ALTO_CAJA_HORIZONTAL = 17.7;
   const ANCHO_TEXTO_HORIZONTAL = 178.5;
 
@@ -306,13 +308,16 @@
           imgJ.onerror = reject;
           imgJ.src = uJ;
         });
+        // JPG listo para avatar: lienzo CUADRADO con mucho aire alrededor (el logotipo ocupa el 60 % del lado largo)
+        // y fondo siempre #FAFAFA, elijas el color que elijas para el PNG/SVG.
+        const lado = Math.round(Math.max(canvas.width, canvas.height) / MARGEN_AVATAR);
         const canvasJ = document.createElement('canvas');
-        canvasJ.width = canvas.width;
-        canvasJ.height = canvas.height;
+        canvasJ.width = lado;
+        canvasJ.height = lado;
         const ctxJ = canvasJ.getContext('2d');
         ctxJ.fillStyle = '#FAFAFA';
-        ctxJ.fillRect(0, 0, canvasJ.width, canvasJ.height);
-        ctxJ.drawImage(imgJ, 0, 0, canvasJ.width, canvasJ.height);
+        ctxJ.fillRect(0, 0, lado, lado);
+        ctxJ.drawImage(imgJ, Math.round((lado - canvas.width) / 2), Math.round((lado - canvas.height) / 2), canvas.width, canvas.height);
         const jpg = await new Promise((r) => canvasJ.toBlob(r, 'image/jpeg', 0.92));
         const urlJpg = URL.createObjectURL(jpg);
         dlJpg._url = urlJpg;
