@@ -31,6 +31,8 @@
   const PESO_TEXTO = '700';
   // Misma idea para la plantilla horizontal, calibrada contra su propio "ANDALUCÍA" real
   // (cap-height ~19.3 unidades ahí, más grande que en la vertical — son logotipos distintos).
+  // Píxeles por unidad del viewBox en las descargas (PNG/JPG y tamaño propio del SVG).
+  const ESCALA_EXPORT = 6;
   const ALTO_CAJA_HORIZONTAL = 17.7;
   const ANCHO_TEXTO_HORIZONTAL = 178.5;
 
@@ -243,6 +245,13 @@
       const p = PLANTILLAS[estado.plantilla];
       const clon = svg.cloneNode(true);
       clon.setAttribute('xmlns', SVGNS);
+      // Tamaño explícito y proporción fijada: con solo viewBox, Safari/WebKit da al SVG un tamaño por defecto de
+      // 300x150 al dibujarlo en el lienzo y lo estira al tamaño final (la imagen sale achatada o estirada). Los
+      // programas de diseño tampoco saben qué tamaño darle.
+      const [, , vw0, vh0] = p.viewBox.split(' ').map(Number);
+      clon.setAttribute('width', String(vw0 * ESCALA_EXPORT));
+      clon.setAttribute('height', String(vh0 * ESCALA_EXPORT));
+      clon.setAttribute('preserveAspectRatio', 'xMidYMid meet');
       clon.setAttribute('style', `background:${colorFondoSvg}`);
       const defs = crea('defs');
       const estilo = document.createElementNS(SVGNS, 'style');
@@ -267,7 +276,7 @@
 
         const p = PLANTILLAS[estado.plantilla];
         const [vx, vy, vw, vh] = p.viewBox.split(' ').map(Number);
-        const escala = 6;
+        const escala = ESCALA_EXPORT;
         const img = new Image();
         await new Promise((resolve, reject) => {
           img.onload = resolve;
