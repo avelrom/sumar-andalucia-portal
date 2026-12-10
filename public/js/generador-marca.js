@@ -29,18 +29,10 @@
   // y=75.01 a y=88, es decir, caja de mayúsculas de ~13 unidades; con Bold y font-size fijo el
   // texto propio salía mucho más grueso y grande de lo debido).
   const PESO_TEXTO = '700';
-  // Medidas reales del ANDALUCÍA del logotipo vertical (medidas sobre el archivo, no supuestas):
-  // ocupa x 3.82 → 150.04, con la base en y 79.36 y una altura de banda de 13.84 (incluye la tilde).
-  const ALTO_CAJA_OBJETIVO = 12.2; // altura de mayúscula real (sin tilde)
-  const TEXTO_X_PRINCIPAL = 3.82;
-  const TEXTO_Y_PRINCIPAL = 79.36;
-  const ANCHO_TEXTO_PRINCIPAL = 146.2;
   // Misma idea para la plantilla horizontal, calibrada contra su propio "ANDALUCÍA" real
   // (cap-height ~19.3 unidades ahí, más grande que en la vertical — son logotipos distintos).
-  // ANCHO_MAXIMO_HORIZONTAL: hueco real entre el divisor y el borde derecho del viewBox.
   const ALTO_CAJA_HORIZONTAL = 17.7;
   const ANCHO_TEXTO_HORIZONTAL = 178.5;
-  const ANCHO_MAXIMO_HORIZONTAL = 184;
 
   function crea(tag, atributos) {
     const el = document.createElementNS(SVGNS, tag);
@@ -69,8 +61,6 @@
     const botonesPlantilla = raiz.querySelectorAll('[data-plantilla]');
     const inputTexto = document.querySelector('[data-bm-gen-texto]');
     if (!inputTexto || !svg) return;
-    const inputTamano = raiz.querySelector('[data-bm-gen-tamano]');
-    const tamanoValor = raiz.querySelector('[data-bm-gen-tamano-valor]');
     const gruposColor = raiz.querySelectorAll('[data-bm-gen-colores]');
     const dlSvg = raiz.querySelector('[data-bm-gen-dl="svg"]');
     const dlPng = raiz.querySelector('[data-bm-gen-dl="png"]');
@@ -80,10 +70,6 @@
     let estado = {
       plantilla: plantillaFija,
       texto: inputTexto.value || 'CÓRDOBA',
-      // Multiplicador manual sobre el tamaño calculado automáticamente (100% = el ajuste
-      // automático tal cual). Deja al usuario agrandar o encoger el texto a mano, por ejemplo
-      // si el nombre de su localidad se ve pequeño en la plantilla horizontal.
-      escalaTexto: 1,
       colorEstrella: '#E51C54',
       colorPrincipal: '#E51C54',
       colorTexto: '#1E7E52',
@@ -129,10 +115,9 @@
         if (texto === 'ANDALUCÍA') {
           textoEl.setAttribute('textLength', 150);
           textoEl.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-        } else if (textoEl.getComputedTextLength() > 150) {
-          // Nombre más largo que el original: se encoge el espaciado hasta caber en 150
-          textoEl.setAttribute('textLength', 150);
-          textoEl.setAttribute('lengthAdjust', 'spacing');
+        } else {
+          // Nombre más largo que el original: se ajusta hasta caber en 150 sin deformarlo
+          encajaTexto(textoEl, 150);
         }
       } else {
         // Horizontal: divisor y texto con las medidas reales del logotipo horizontal (medidas
@@ -152,23 +137,11 @@
         if (texto === 'ANDALUCÍA') {
           textoEl.setAttribute('textLength', ANCHO_TEXTO_HORIZONTAL);
           textoEl.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-        } else if (textoEl.getComputedTextLength() > ANCHO_TEXTO_HORIZONTAL) {
-          textoEl.setAttribute('textLength', ANCHO_TEXTO_HORIZONTAL);
-          textoEl.setAttribute('lengthAdjust', 'spacing');
+        } else {
+          encajaTexto(textoEl, ANCHO_TEXTO_HORIZONTAL);
         }
       }
       stage.style.background = estado.colorFondo;
-    }
-
-    // Multiplicador manual del control deslizante: se aplica DESPUÉS del ajuste automático,
-    // sobre el tamaño y el espaciado ya calculados (ambos escalan igual para no romper la
-    // proporción). Con el mando al 100% no cambia nada.
-    function aplicaEscalaManual(textoEl) {
-      if (estado.escalaTexto === 1) return;
-      const tamano = Number(textoEl.getAttribute('font-size')) || 0;
-      const espaciado = Number(textoEl.getAttribute('letter-spacing')) || 0;
-      textoEl.setAttribute('font-size', (tamano * estado.escalaTexto).toFixed(2));
-      textoEl.setAttribute('letter-spacing', (espaciado * estado.escalaTexto).toFixed(3));
     }
 
     // Tamaño de letra al que la caja de mayúsculas (sin acentos ni colas) mide exactamente
@@ -201,105 +174,30 @@
       return tamano;
     }
 
-    // Encaja el texto en el ancho de la barra/"Sumar": primero fija el tamaño que iguala la
-    // altura real de "ANDALUCÍA", y solo TOCA el espaciado entre letras para que quepa —
-    // separándolas si sobra ancho, o comprimiéndolas (espaciado negativo, como en rótulos
-    // reales) si falta. El tamaño de letra solo se reduce como último recurso, si un nombre es
-    // tan largo que ni comprimiendo al máximo cabría de forma legible (p. ej. "Dos Hermanas").
-    function ajustaAnchoTexto(textoEl, anchoObjetivo) {
-      const tamanoNatural = tamanoNaturalParaAltura(textoEl, ALTO_CAJA_OBJETIVO, true);
-      textoEl.removeAttribute('letter-spacing');
-      textoEl.setAttribute('font-size', tamanoNatural.toFixed(2));
-      let ancho = textoEl.getComputedTextLength();
-      if (ancho <= 0) return;
+    // Encaja un nombre que no cabe en el ancho disponible SIN deformarlo: primero quita aire entre
+    // letras (hasta un mínimo legible, nunca solapadas) y, si ni así cabe, reduce el tamaño de
+    // letra proporcionalmente. Antes se usaba textLength+lengthAdjust="spacing", que recorta el
+    // espaciado sin límite: las letras se montaban unas sobre otras y se perdían los espacios.
+    function encajaTexto(textoEl, anchoMax) {
       const letras = [...(textoEl.textContent || '')].length;
-
-      if (ancho < anchoObjetivo) {
-        // Más estrecho que la barra. Primero se intenta llenar solo con espaciado entre letras,
-        // sin tocar el tamaño. Si con eso no llega, la letra crece como mucho un 12 % y el
-        // espaciado se queda en su tope; lo que sobre se centra bajo "Sumar". Así un nombre de
-        // dos o tres letras no se convierte en un bloque gigante.
-        const ESPACIADO_MAXIMO_REL = 0.5;
-        const ESCALA_MAXIMA = 1.12;
-        const huecos = Math.max(letras - 1, 0);
-        const espacioIdeal = huecos > 0 ? (anchoObjetivo - ancho) / huecos : 0;
-        let tamano = tamanoNatural;
-        let espacio = 0;
-        if (huecos === 0 || espacioIdeal <= tamanoNatural * ESPACIADO_MAXIMO_REL) {
-          espacio = huecos > 0 ? espacioIdeal : 0;
-        } else {
-          tamano = Math.min(tamanoNatural * ESCALA_MAXIMA, tamanoNatural * (anchoObjetivo / (ancho + huecos * tamanoNatural * ESPACIADO_MAXIMO_REL)));
-          const anchoAEscala = ancho * (tamano / tamanoNatural);
-          espacio = huecos > 0 ? Math.min((anchoObjetivo - anchoAEscala) / huecos, tamano * ESPACIADO_MAXIMO_REL) : 0;
-        }
-        const anchoFinal = (ancho * (tamano / tamanoNatural)) + huecos * espacio;
-        textoEl.setAttribute('font-size', tamano.toFixed(2));
-        textoEl.setAttribute('letter-spacing', espacio.toFixed(3));
-        if (anchoFinal < anchoObjetivo - 0.5) {
-          // Sobra ancho: se centra bajo "Sumar" (ancla al inicio, desplazada)
-          textoEl.setAttribute('x', (TEXTO_X_PRINCIPAL + (anchoObjetivo - anchoFinal) / 2).toFixed(2));
-        }
+      let ancho = textoEl.getComputedTextLength();
+      if (ancho <= anchoMax || letras < 2) return;
+      const tamano = Number(textoEl.getAttribute('font-size'));
+      const ideal = Number(textoEl.getAttribute('letter-spacing')) || 0;
+      const sinEspaciado = ancho - ideal * letras; // el espaciado se suma tras cada letra
+      const minimo = -0.04 * tamano;
+      const necesario = (anchoMax - sinEspaciado) / letras;
+      if (necesario >= minimo) {
+        textoEl.setAttribute('letter-spacing', Math.min(necesario, ideal).toFixed(3));
         return;
       }
-
-      if (ancho > anchoObjetivo && letras > 1) {
-        // Más ancho que el objetivo: se comprime con espaciado negativo, hasta un tope (si no,
-        // las letras llegarían a solaparse y se volvería ilegible)
-        const ESPACIADO_MINIMO_REL = -0.12;
-        const espacioMinimo = tamanoNatural * ESPACIADO_MINIMO_REL;
-        const espacioNecesario = (anchoObjetivo - ancho) / (letras - 1);
-        textoEl.setAttribute('letter-spacing', Math.max(espacioNecesario, espacioMinimo).toFixed(3));
-        ancho = textoEl.getComputedTextLength();
-      }
-
-      if (ancho > anchoObjetivo) {
-        // Nombre muy largo: ni comprimido al máximo cabe, así que ahora sí se reduce el tamaño
-        const tamanoActual = Number(textoEl.getAttribute('font-size'));
-        const nuevoTamano = tamanoActual * (anchoObjetivo / ancho);
-        textoEl.setAttribute('font-size', nuevoTamano.toFixed(2));
-        const anchoFinal = textoEl.getComputedTextLength();
-        if (anchoFinal > anchoObjetivo) {
-          textoEl.setAttribute('font-size', (nuevoTamano * (anchoObjetivo / anchoFinal)).toFixed(2));
-        }
-      }
-    }
-
-    // Plantilla horizontal: a diferencia de la principal, aquí el texto NO tiene que llegar
-    // exacto a ningún borde — usa su tamaño natural (calibrado a la altura real del
-    // "ANDALUCÍA" horizontal) con un poco de aire entre letras, y solo se comprime/encoge si
-    // un nombre largo no cabría en el hueco disponible antes del borde del logotipo (antes se
-    // cortaba sin más: "Dos Hermanas" se salía del viewBox).
-    function ajustaAnchoMaximo(textoEl, altoObjetivo, anchoMaximo) {
-      const tamanoNatural = tamanoNaturalParaAltura(textoEl, altoObjetivo);
-      const ESPACIO_HOLGADO_REL = 0.06; // aire discreto entre letras, como en el original
-      textoEl.setAttribute('font-size', tamanoNatural.toFixed(2));
-      textoEl.setAttribute('letter-spacing', (tamanoNatural * ESPACIO_HOLGADO_REL).toFixed(3));
-      let ancho = textoEl.getComputedTextLength();
-      if (ancho <= anchoMaximo) return;
-
-      const letras = [...(textoEl.textContent || '')].length;
-      if (letras > 1) {
-        // Se queda sin aire extra y, si hace falta, comprime con espaciado negativo
-        textoEl.removeAttribute('letter-spacing');
-        ancho = textoEl.getComputedTextLength();
-        if (ancho > anchoMaximo) {
-          const ESPACIADO_MINIMO_REL = -0.1;
-          const espacioMinimo = tamanoNatural * ESPACIADO_MINIMO_REL;
-          const espacioNecesario = (anchoMaximo - ancho) / (letras - 1);
-          textoEl.setAttribute('letter-spacing', Math.max(espacioNecesario, espacioMinimo).toFixed(3));
-          ancho = textoEl.getComputedTextLength();
-        }
-      }
-
-      if (ancho > anchoMaximo) {
-        // Todavía no cabe ni comprimido al máximo: último recurso, reduce el tamaño de letra
-        const tamanoActual = Number(textoEl.getAttribute('font-size'));
-        const nuevoTamano = tamanoActual * (anchoMaximo / ancho);
-        textoEl.setAttribute('font-size', nuevoTamano.toFixed(2));
-        const anchoFinal = textoEl.getComputedTextLength();
-        if (anchoFinal > anchoMaximo) {
-          textoEl.setAttribute('font-size', (nuevoTamano * (anchoMaximo / anchoFinal)).toFixed(2));
-        }
+      const factor = anchoMax / (sinEspaciado + minimo * letras);
+      textoEl.setAttribute('font-size', (tamano * factor).toFixed(2));
+      textoEl.setAttribute('letter-spacing', (minimo * factor).toFixed(3));
+      ancho = textoEl.getComputedTextLength();
+      if (ancho > anchoMax) {
+        textoEl.setAttribute('font-size', (tamano * factor * (anchoMax / ancho)).toFixed(2));
+        textoEl.setAttribute('letter-spacing', (minimo * factor * (anchoMax / ancho)).toFixed(3));
       }
     }
 
@@ -449,14 +347,6 @@
       dibuja();
       programaDescargas();
     });
-    if (inputTamano) {
-      inputTamano.addEventListener('input', () => {
-        estado.escalaTexto = Number(inputTamano.value) / 100;
-        if (tamanoValor) tamanoValor.textContent = `${inputTamano.value}%`;
-        dibuja();
-        programaDescargas();
-      });
-    }
     botonesPlantilla.forEach((b) => b.addEventListener('click', programaDescargas));
     gruposColor.forEach((grupo) => grupo.querySelectorAll('button').forEach((b) => b.addEventListener('click', programaDescargas)));
   }
